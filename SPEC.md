@@ -32,7 +32,7 @@ Default order code: `N12HDGECA`. Alerts last by default.
 - MET Norway: default, no key, CC BY 4.0 attribution.
 - OpenWeatherMap: user own key. One Call hourly when key supports it. Free 3-hour fallback labeled honestly.
 - NWS: US only, no key.
-- Open-Meteo: user commercial key only in a paid build. No-key Open-Meteo is not used to clear a paid app.
+- Open-Meteo: user commercial key BYOK is selectable in the beta Free provider selector and planned for Free and Pro. No-key Open-Meteo is not used, and making Open-Meteo free inside a paid app would not clear its non-commercial terms.
 - No silent provider switching. Source label shows provider that produced cached data.
 - Missing fields show labeled missing values or error codes, never invented data.
 
@@ -42,7 +42,7 @@ Pro is decision help, not basic data locking: Best Today, Tomorrow, Custom, slot
 
 ## Trial and payment status
 
-Not live in personal beta. Planned public model: one free Garmin listing, first-use Pro trial, then Free continues with Pro settings preserved locked, paid Pro unlock through a payment provider chosen before launch. Payment provider, trial anti-reset, restore, refunds, privacy disclosure and support contact must be documented here and in the store listing before any purchase is offered.
+Payment is not live in personal beta. The beta includes a local 14-day Pro trial state, first successful fetch start, opt-out setting, trial alert defaults, and Enable Pro (test) override for owner testing. That is not the public trial funnel: vendor anti-reset, purchase restore, refunds and payment privacy disclosure are not live. Planned public model: one free Garmin listing, first-use Pro trial, then Free continues with Pro settings preserved locked, paid Pro unlock through a payment provider chosen before launch. Payment provider, trial anti-reset, restore, refunds, privacy disclosure and support contact must be documented here and in the store listing before any purchase is offered.
 
 ## Sync rule
 

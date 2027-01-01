@@ -22,7 +22,7 @@ GitHub Pages: https://novaguomuse.github.io/weather-to-go-docs/
 
 ## Status
 
-Personal beta. Public release, wider watch support, trial and payment are not live yet.
+Personal beta 1.0.3 uploaded Dec 31, 2026, Garmin Status Pending, Download enabled, latest 1.0.3, device proof pending. Beta: https://apps.garmin.com/apps/cd39a173-1626-4fd4-a0a1-fdfc77cf0fd9 . Public release, wider watch support and payment are not live yet. Beta includes a local 14-day Pro trial state and opt-out for testing; public trial funnel and anti-reset are not live.
 
 ## Documentation rule
 
