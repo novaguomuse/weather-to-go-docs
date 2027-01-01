@@ -1,51 +1,28 @@
 # Weather To Go store description draft
 
-Weather To Go is a complete weather app that also helps you decide when to go out.
+Truth state: draft for approved target, not live listing copy. Do not paste to Garmin listing until implementation proof, complete photo set, and Christopher approval.
 
-FREE
-- Glance + 6 weather screens: Now, Hourly, Daily, Graph, Air / UV, Alerts, plus an Unlock Pro screen
-- Current weather, feels like, high/low, wind, humidity
-- Forecast by hour and by day
-- Graph of temperature + chance of precipitation for next 12 hours
-- Dew point, UV index, air quality
-- Alert when rain starts
-- Severe weather alerts, when available from your weather source
-- Black background on every screen
+Weather To Go is a complete weather app for Garmin Forerunner 970 that also helps you decide when to go out and the best time to go out.
 
-No account or API key needed to start. Choose your weather source:
-- MET Norway, default
-- OpenWeatherMap, using your own API key
-- National Weather Service, United States only
-- Open-Meteo, Free only
+Free:
+- Glance, Now, Hourly or 3-Hour, Daily, Trend, Air/UV, Alerts
+- Black background
+- Weather providers, default first: Open-Meteo default, no key, Free and Pro; MET Norway + DWD rain %, no key; NWS, no key, US only; OpenWeatherMap, your own key; Pirate Weather, your own key
+- 1 configurable user alert
+- Missing provider fields show N/A
 
-PRO, free 14-day trial on by default, no payment required
-- Best time to go out today and tomorrow
-- Recommended Morning, Afternoon, and Evening times to go out, with temperature + chance of precipitation
-- Now tells you when weather starts or stops, such as rain, snow, or clear skies
-- Glance data fields are customizable: choose 4
-- Custom screen: choose 8 data fields
-- Reorder or hide screens
-- Graph: show next 24 hours, or choose your own number of hours
-- 7 customizable alerts, with advance warning times
-- Background color changes with weather and time of day
-- Choose a color preset, including all black, or customize text and background colors
+Pro:
+- Dynamic background colors, presets including All black, custom colors
+- Today and Tomorrow: when should I go out, best time to go out
+- Custom screen with 8 fields
+- Places, What Changed
+- 7 customizable user alerts with lead times
+- Graph 24h or custom range
 
+Provider limits are shown honestly. OpenWeatherMap free forecast uses 3-hour blocks. MET + DWD rain percent may cover six hours in Europe. Air Quality and UV depend on provider, scale, and region; missing values show N/A.
 
-Simple first. Custom when you want it.
+Attribution: Weather data: MET Norway. Precipitation probability: Deutscher Wetterdienst (DWD), CC BY 4.0, via Bright Sky. Selected-provider attribution shown in app/docs.
 
-HELP AND DOCUMENTATION
-- Setup, settings, weather sources, alerts, and troubleshooting:
-https://novaguomuse.github.io/weather-to-go-docs/
-- Questions or problems: use Contact Developer on this page. Include your watch model and, if you want a reply, your email address.
+Help and docs: https://novaguomuse.github.io/weather-to-go-docs/
 
-PAYING FOR PRO
-- Pro is a one-time $4.99 purchase through KiezelPay. No subscription.
-- Open the Unlock Pro screen, the last Free screen, or Unlock Pro at the top of settings. Your watch shows a QR code, a 6-digit code, and the payment address.
-- Scan the QR code, or go to https://kzl.io/code and enter the 6-digit code. Pay with PayPal or payment card.
-- Keep your phone nearby. Pro unlocks automatically, usually within a few minutes.
-- Already paid? Do not pay again. Go to https://kzl.io/unlock and enter the code on your watch plus the email address used for your original purchase.
-- Payment help and refunds: KiezelPay support, https://api.kiezelpay.com/faq
-
-SUPPORT DEVELOPMENT
-- Enjoying Weather To Go? A review helps other Garmin users find it.
-- Optional donations help support development: [donation link to be added]
+Payment, donation, support contact, and public-release copy are not final in this draft.

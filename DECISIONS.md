@@ -1,0 +1,44 @@
+# Weather To Go decisions
+
+Design Agent is sole documentation and GitHub Pages owner. Implementation Agent never edits documentation; it reports exact behavior, code, tests, proof, settings, and photos to Design.
+
+## Truth states
+
+- **Live beta:** downloadable beta behavior, version named.
+- **Candidate:** built, not verified uploaded.
+- **Approved target:** Christopher approved; implementation/proof may still be owed.
+- **Historical:** dated old behavior or research; not current claim.
+- **Removed/skipped:** not offered.
+- **Unverified:** not proven.
+
+## Current state, Jan 1, 2027
+
+- Live beta last verified in design records: 1.0.3 personal beta, Pending, Download enabled.
+- Candidate: 1.0.10 built Jan 1, 2027; upload status not verified in design records.
+- Approved target: Jan 1 decisions below. Do not claim live until Implementation completion report and Design verification.
+- Pending: Gap 11 timezone/DST research and Christopher approval. Not resolved.
+
+## Approved target decisions, Jan 1, 2027
+
+| ID | Decision | Supersedes |
+|---|---|---|
+| D-20270101-PROVIDERS | Open-Meteo default Free and Pro; MET Norway + DWD rain % through Bright Sky one no-key provider; NWS US hourly-only; OpenWeatherMap BYOK; Pirate Weather BYOK | MET default; Open-Meteo Free only/E11 |
+| D-20270101-REMOVED | WeatherAPI.com removed from Weather To Go; Visual Crossing skipped; government/external alerts removed; user-configured alerts kept | WeatherAPI/Visual Crossing/government-alert claims |
+| D-20270101-PRECIP | OpenWeatherMap free actual 3-hour range columns, no extra label; MET+DWD six-hour rain percent one merged blue cell, no extra label; missing percent N/A, never dry 0% | Fake hourly/repeated percent |
+| D-20270101-AIR | AQI/UV from payload when present, separate endpoint fixed hourly when needed, scale labeled, missing N/A | Unconditional AQI/UV promise |
+| D-20270101-FETCH | Main fetch 15/30/45/60 min; separate endpoints fixed hourly; internal deterministic screen-driven payload/fetch optimization; today/tomorrow first; no user payload/fetch-duration settings | Forecast hours/days user settings |
+| D-20270101-NA | Missing/incomplete field N/A everywhere; feels-like fallback to temperature only explicit exception | Dash dash / Not provided |
+| D-20270101-PRIVACY | Never email, links, version, unique/hashed/random identifier in provider requests; MET/NWS User-Agent exactly `Weather To Go fr970`; other providers no custom User-Agent if Connect IQ allows omission | Old version/email User-Agent |
+| D-20270101-STALE-CAP | Provider latest data requested now is not stale; stale only overdue app cache. Internal cap 500 requests/provider/day; no user account-cap/billing warning | Cap 200/account warning |
+| D-20270101-GAP9 | Canonical condition normalization approved; 25 conditions including N/A; same word/icon/background/alert semantics; unknown N/A; precip percent never overrides condition | Provider text/icon mismatch |
+| D-20270101-GAP10 | Provider Consensus removed completely; no agree percent, extra fetches, setting, storage, docs/store/preview claims; Tomorrow selected provider only | Providers agree percent |
+| D-20270101-GAP12 | Design sole docs/GitHub Pages owner; change packet/manifest gate; Implementation completion contract; automated verification; Pages live verification; hourly Design coordination only during active implementation | Shared docs ownership |
+
+## Historical / removed
+
+- WeatherAPI.com and Visual Crossing are not Weather To Go providers.
+- Government/external alerts are not a Weather To Go feature.
+- Provider Consensus is not a Weather To Go feature in approved target.
+- Open-Meteo Free-only lock/E11, MET default, Forecast hours/days settings, cap 200 warning, and old email/version User-Agent are superseded.
+- One Call hourly 168h claim is removed as unverified/false for docs; exact horizon must come from Implementation proof per provider/plan.
+- Payment vendor is not settled/live in docs. Donation route is unresolved and not public-ready.

@@ -2,11 +2,13 @@
 
 Public documentation only. No app source code in this repository.
 
-Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunner 970. Simple weather first. Free always uses a black background. Pro adds dynamic background colors by condition and time, Today, Tomorrow, Custom, places, provider consensus, what changed, custom hex colors, customization and more alerts.
+Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunner 970. Simple weather first. Free always uses a black background. Pro adds dynamic background colors, Today, Tomorrow, Custom, Places, What Changed, custom colors, customization, and more user-configured alerts.
 
-## Read online
+## Truth state
 
-GitHub Pages: https://novaguomuse.github.io/weather-to-go-docs/
+Live beta last verified in design records: 1.0.3 personal beta. Candidate 1.0.10 built Jan 1, 2027, upload status not verified in design records. Jan 1, 2027 provider, Gap 9, and Gap 10 decisions are approved target until Implementation proof is reported and Design verifies it. Gap 11 timezone/DST is pending.
+
+Approved target providers, default first: Open-Meteo default Free and Pro, MET Norway + DWD rain % one no-key provider, NWS US hourly-only, OpenWeatherMap BYOK, Pirate Weather BYOK.
 
 ## Pages
 
@@ -18,12 +20,11 @@ GitHub Pages: https://novaguomuse.github.io/weather-to-go-docs/
 - Privacy: `privacy.html`
 - Support: `support.html`
 - Changelog: `changelog.html`
-- User-facing spec: `SPEC.md`
+- Decisions: `DECISIONS.md`
+- Spec: `SPEC.md`
 
-## Status
+GitHub Pages: https://novaguomuse.github.io/weather-to-go-docs/
 
-Personal beta 1.0.3 uploaded Dec 31, 2026, Garmin Status Pending, Download enabled, latest 1.0.3, device proof pending. Versions 1.0.4 to 1.0.8 built not uploaded Dec 31, 2026. Latest built 1.0.8: Free black, Pro clear/dynamic/custom hex, 59 settings, schema 47,879 B, tests 50/50 simulator, settings simulation 38/38. No upload without owner approval and device proof gate. Beta: https://apps.garmin.com/apps/cd39a173-1626-4fd4-a0a1-fdfc77cf0fd9 . Public release, wider watch support and payment are not live yet. Beta includes a local 14-day Pro trial state and opt-out for testing; public trial funnel and anti-reset are not live.
+## Documentation ownership
 
-## Documentation rule
-
-Design owns specs, plans, documentation and visual elements. Implementation owns code, tests, simulator proof and uploads. Every version must keep these public docs, the private implementation README checklist, store listing text and screenshots in sync on: version, screens, Free and Pro split, settings, providers, alerts, privacy, support and known limits. Simulator screenshots are labeled simulator. Device proof is claimed only after watch testing.
+Design Agent is sole documentation and GitHub Pages owner. Implementation Agent never edits documentation; it reports exact behavior, tests, proof, settings, and photos to Design. Every approved change uses a change packet and verification gate: `python3 tools/verify_docs.py`.
