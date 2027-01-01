@@ -32,7 +32,7 @@ Default order code: `N12HDGECA`. Alerts last by default.
 - MET Norway: default, no key, CC BY 4.0 attribution.
 - OpenWeatherMap: user own key. One Call hourly when key supports it. Free 3-hour fallback labeled honestly.
 - NWS: US only, no key.
-- Open-Meteo: user commercial key BYOK is selectable in the beta Free provider selector and planned for Free and Pro. No-key Open-Meteo is not used, and making Open-Meteo free inside a paid app would not clear its non-commercial terms.
+- Open-Meteo: Free only, locked for Pro/trial. Current beta still has commercial-key selector; next version removes commercial key field and locks Open-Meteo when Pro is on, because paid Pro must not sell Open-Meteo access. Legal gate: verify free endpoint inside a listing with paid Pro unlock is allowed, or obtain written exception/commercial licence/separate free listing before public paid release.
 - No silent provider switching. Source label shows provider that produced cached data.
 - Missing fields show labeled missing values or error codes, never invented data.
 
