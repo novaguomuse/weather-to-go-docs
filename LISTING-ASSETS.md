@@ -1,6 +1,8 @@
 # Listing assets manifest
 
-Status Jan 1, 2027: corrected 1.0.11 app-page photo set ready; Christopher approved beta upload 12:19 PST; uploaded to existing beta, Pending, public propagation pending; Forerunner 970 device proof owed.
+1.0.12 uploaded to existing personal beta Jan 1, 2027 1:10 PM PST, Pending, Download enabled; public listing propagation pending and still shows 1.0.11. Bug fixes 1-5 implemented in simulator, tests 57/57; Forerunner 970 device proof owed. Touch drag navigation approved Jan 1, 2027 1:10 PM PST as next-version target, not in 1.0.12.
+
+Status Jan 1, 2027: corrected 1.0.11 app-page photo set ready; Christopher approved beta upload 12:19 PST; uploaded to existing beta, Pending, public listing propagation pending and still shows 1.0.11; Forerunner 970 device proof owed.
 
 Candidate: 1.0.11, commit 118baa7, tests 55/55, settings 38/38, simulator 36 states. Jan 1 Gaps and device-feedback implemented in simulator.
 

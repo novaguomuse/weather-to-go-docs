@@ -226,3 +226,64 @@ Christopher message says E04 only. Exact cause cannot be verified from that alon
 - Garmin AppBase onSettingsChanged: https://developer.garmin.com/connect-iq/api-docs/Toybox/Application/AppBase.html
 - Repo commit `118baa7`, files/lines cited above.
 - Photo `workspace/user/files/f15c9698-94d1-44df-a32e-8866e7775ab4_8_0x3w.jpg`.
+
+## OWM regression: worked Dec 31, broken 1.0.11
+
+Christopher Jan 1, 2027 12:47 PST: OpenWeatherMap was working yesterday, so this is a regression QA missed. Verified from git history. He is correct for settings changed while app was running.
+
+### Exact regression commit
+
+Commit `118baa7`, Jan 1, 2027 12:12 PST, `Weather To Go 1.0.11 providers Gap9/10/11/13 device fixes`, parent `e10ea94` 1.0.10 Jan 1, 2027 01:15 PST.
+
+Three changes in that one commit combine:
+
+1. **Provider default changed, approved but exposed the bug.** `resources/settings/properties.xml`: provider default `0` MET through 1.0.10 -> `3` Open-Meteo in 1.0.11. Settings list order became `3,0,2,1,5`. Fresh/no stored provider now starts Open-Meteo. Valid stored OWM `1` is preserved by migration; mapping did not break.
+2. **Settings-change refresh changed from unconditional to unseeded-key gated.** Dec 31 1.0.1 `11ad177` through 1.0.10 `e10ea94`, `onSettingsChanged()` always called `refreshForeground(true)` when a non-seed view existed. Any provider change while app running forced a fetch, so OWM worked. In `118baa7`, new `fetchSettingsKey()` / Storage `fetchSettingsKey` gate refreshes only if `prev != null && prev != key`. Nothing seeds `fetchSettingsKey` on install, upgrade, `onStart`, or `getInitialView`. First fetch-affecting settings change after upgrade has `prev == null`, stores the new key, and does no generation bump and no fetch. That is the primary regression.
+3. **Reopen suppression widened.** `118baa7` added `lastAttemptTs` suppression to `refreshForeground(false)`, in addition to existing fresh `fts` suppression. Open-Meteo E04 attempt therefore also blocks reopen retry/provider switch for the configured interval. Closed-app settings change never calls `onSettingsChanged()` while closed, and reopen does not compare selected provider with cached `meta[0]` before applying freshness gates.
+
+### Why footer still says Open-Meteo
+
+Footer/source label was already cache-first before 1.0.11: 1.0.10 `sourceLabel()` read Storage `src`; 1.0.11 reads `meta[0]`. Yesterday forced fetch reached `OwmService.start()`, selected OWM, and updated cache identity, so footer changed. In 1.0.11, new `cacheMatches()` and `invalidateCache()` also only run inside `OwmService.start()`. The broken settings gate prevents `start()` from running, so cache identity is never checked, old Open-Meteo `meta` remains, and footer correctly labels old cache while appearing to ignore the new selection. If `start()` had run, `storeMeta()` writes selected provider before fetch, so footer would switch to OWM even before success. Persistent Open-Meteo footer is therefore evidence the fetch chain never started, assuming the OWM property synced to the watch.
+
+Cache identity and footer exposed the regression; neither is the primary cause. Primary cause is the unseeded `fetchSettingsKey` first-change no-op, with closed-app/fresh-cache and `lastAttemptTs` suppression as second path.
+
+### Why 55 tests passed
+
+1.0.10 had 51 `test*` functions. 1.0.11 added exactly 4, total 55: `testGap13HostsUaRefreshStale`, `testCanonicalConditions`, `testDwdMergedAndOwmBlocks`, `testTimezoneDstAndAirScale`. None tests the changed lifecycle behavior.
+
+Verified QA holes at `118baa7`:
+
+- No test references `fetchSettingsKey`, `onSettingsChanged`, `refreshForeground`, `cacheMatches`, or `sourceLabel`.
+- `testSettingsChangeSimulation` is misnamed for this regression: it writes Properties directly, never changes provider, never calls `onSettingsChanged()`, never seeds/checks Storage, never asserts a fetch starts. It only proves property read-back and coordinate parsing.
+- `testGap13HostsUaRefreshStale` tests pure `hostAllowed()` strings, User-Agent strings, refresh value, and stale arithmetic. It does not record actual requested hosts, start a provider switch, or prove only selected provider is requested.
+- Migration tests prove valid OWM selection is preserved as a pure function. They do not prove selecting OWM triggers OWM fetch or updates footer/cache.
+- `tools/settings_save_sim.py` is static XML/form validation: provider list/default and removed settings. It does not execute app lifecycle, Storage, settings callback, or HTTP.
+- Simulator seed bypasses the bug: seed mode suppresses `refreshForeground()` and settings refresh; `SeedHook` directly writes provider, `cur/hr`, `src`, and mostly `meta`. State 31 writes provider OWM and `src` OWM but leaves `meta` Open-Meteo from seed data, so it does not even model a consistent completed OWM switch. Thirty-six seed screenshots prove rendering of injected states, not provider transition.
+- No golden regression test reproduced Dec 31 behavior first: change provider while running -> forced fetch -> selected host -> footer/cache update. The optimization to make cosmetic settings 0 HTTP shipped without a lifecycle test for its own new gate.
+
+### Mandatory regression matrix before next upload
+
+Golden test first: at `118baa7`, first provider change with absent `fetchSettingsKey` must reproduce no-fetch failure; after fix, same test must start exactly one selected-provider chain. Also retain Dec 31 golden behavior: provider change while running forces fetch regardless of fresh cache.
+
+| Dimension | Required cases |
+|---|---|
+| Ordered provider switches | All 20 ordered pairs among Open-Meteo, MET+DWD, NWS, OpenWeatherMap, Pirate; plus same-provider reselection |
+| App state when setting changes | Foreground running, glance only, app closed then reopen, background wake, fetch already in flight |
+| Storage before switch | `fetchSettingsKey` absent (fresh install and upgrade), present same, present different; no cache, matching cache, mismatched provider cache, mismatched location cache |
+| Freshness | Fresh `fts`, stale `fts`, fresh `lastAttemptTs` after success, fresh `lastAttemptTs` after E04/failure, stale attempt |
+| Key/location | Valid key, blank key, key changed only, One Call toggled, location changed only, cosmetic setting only |
+| Result | Success, E04/transport failure, blank-key E01, provider HTTP error |
+
+Assertions every applicable case:
+
+1. Fetch-affecting identity change starts exactly one coalesced chain; cosmetic change starts zero HTTP.
+2. Actual requested-host log contains only selected provider hosts; MET+DWD is sole pair exception. Pure `hostAllowed()` assertions do not count.
+3. Old-provider in-flight callback cannot store data, footer, glance, Places, AQI, or What Changed after switch.
+4. Footer/attribution/glance show selected provider pending state immediately, then selected provider data after success; failure preserves last-good fields explicitly stale, never presents old provider as current selection.
+5. Cache `meta`, `src`, air, Places, prev/What Changed identity all match selected provider/location after success; mismatch quarantined, not silently reused.
+6. Fresh cache and fresh failed attempt never suppress provider/key/location identity change.
+7. First change after fresh install and after upgrade from 1.0.10 both work with absent `fetchSettingsKey`.
+8. Closed-app change works on reopen; glance-only change works on next glance/background/foreground according to provider fetch rules, with explicit pending/stale state.
+9. Simulator fr970 lifecycle test, not seed injection, plus Forerunner 970 device proof for at least Open-Meteo -> OWM running, Open-Meteo -> OWM closed/reopen, OWM -> MET+DWD, and one blank-key provider. Device proof records footer photo and requested-host evidence available from app diagnostics/log; simulator pass is not device proof.
+
+No next upload approval request until this matrix passes or every unrun case is listed as unverified with blocker. Implementation reports exact matrix count pass/fail, not only total unit tests.

@@ -1,6 +1,6 @@
 # Weather To Go spec
 
-Status: approved target Jan 1, 2027, with truth states in `DECISIONS.md`. Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; uploaded to existing beta, Pending, public propagation pending. Forerunner 970 device proof owed. Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg.
+Status: approved target Jan 1, 2027, with truth states in `DECISIONS.md`. Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; uploaded to existing beta, Pending, public listing propagation pending and still shows 1.0.11. Forerunner 970 device proof owed. Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg.
 
 ## Product
 
@@ -34,18 +34,18 @@ Default first: Open-Meteo default Free and Pro, no key. MET Norway + DWD rain % 
 - Gap 13 approved target: exactly one selected provider is requested across every screen, background refresh, Places, user alerts, AQI/UV separate endpoint, retry, pagination, cache refresh, and settings change. No consensus, comparison, fallback, substitute, prefetch, health-check, key-test, or Places-specific provider. MET Norway + DWD rain % is sole paired exception: DWD through Bright Sky supplements rain percent missing from MET only when that pair is selected. Every other selection means zero MET and zero DWD/Bright Sky requests.
 - Blank, invalid, expired, capped, rate-limited, unsupported-region, or failing selected provider: clear error/N/A or explicitly stale same-provider/same-location cache only; zero substitute-provider requests and saved selection preserved.
 - Provider switch increments fetch generation. No old-provider request after switch; old callbacks cannot store data or queue Places/AQI/alert/What Changed work. Cache and derived data carry provider and location identity; mismatched cache is invalidated or quarantined before display/comparison.
-- Permutation host-assertion tests required for every selected provider, screen, tier, trigger, Places, alerts, AQI, blank/invalid/failure, cache, background, and ordered provider-switch pair. Any non-selected weather host fails. Implementation reported simulator proof in candidate 1.0.11; uploaded beta Pending, public propagation pending; device proof owed.
+- Permutation host-assertion tests required for every selected provider, screen, tier, trigger, Places, alerts, AQI, blank/invalid/failure, cache, background, and ordered provider-switch pair. Any non-selected weather host fails. Implementation reported simulator proof in candidate 1.0.11; uploaded beta Pending, public listing propagation pending and still shows 1.0.11; device proof owed.
 - Main fetch setting 15/30/45/60 minutes. Separate endpoints fixed hourly.
 - Internal deterministic screen-driven payload/fetch optimization. User does not configure payload size or fetch duration. Today/tomorrow first. No fake hourly/horizon.
 - Internal cap 500 requests per provider per day. No user account-cap/billing warning.
 - Never email, links, version, unique/hashed/random identifier in provider requests. MET/NWS User-Agent exactly `Weather To Go fr970`. Other providers no custom User-Agent if Connect IQ allows omission.
 - Gap 9 approved target: canonical condition word/icon/background/alert semantics across providers; unknown/missing N/A; precip percent never overrides condition.
 - Gap 10 approved target: Provider Consensus removed completely.
-- Gap 11 timezone/DST approved target Jan 1, 2027: epoch internally; forecast-location timezone controls Hourly labels, Daily grouping, Today, Tomorrow, dayparts, Places, and sunrise/sunset; DST 23/25-hour days handled, repeated hour preserved, skipped hour not fabricated; watch timezone only verified current-location fallback; cache invalidates on provider/location/timezone identity change; missing calendar/sunrise/sunset N/A. Implementation reported simulator proof in candidate 1.0.11; uploaded beta Pending, public propagation pending; device proof owed.
+- Gap 11 timezone/DST approved target Jan 1, 2027: epoch internally; forecast-location timezone controls Hourly labels, Daily grouping, Today, Tomorrow, dayparts, Places, and sunrise/sunset; DST 23/25-hour days handled, repeated hour preserved, skipped hour not fabricated; watch timezone only verified current-location fallback; cache invalidates on provider/location/timezone identity change; missing calendar/sunrise/sunset N/A. Implementation reported simulator proof in candidate 1.0.11; uploaded beta Pending, public listing propagation pending and still shows 1.0.11; device proof owed.
 
 ## Device feedback, approved target Jan 1, 2027 11:27 PST
 
-Source plan: `DEVICE-FEEDBACK-2027-01-01.md`. Candidate 1.0.11 simulator gate reported; uploaded to existing beta, Pending, public propagation pending; Forerunner 970 device proof owed.
+Source plan: `DEVICE-FEEDBACK-2027-01-01.md`. Candidate 1.0.11 simulator gate reported; uploaded to existing beta, Pending, public listing propagation pending and still shows 1.0.11; Forerunner 970 device proof owed.
 
 - Icon/glance: transparent RGBA on-device launcher/glance glyph; store icon remains separate solid-background asset. System icon is sole glance icon; duplicate in-content glance icon removed, glance text uses full content width. Glance bitmap scope correct if any bitmap remains, icon failure non-fatal, empty/error cache shows labeled loading/open-app/error state, never blank or icon only. Preserve last-good stale cache until replacement succeeds, labeled stale. Providers that cannot background-fetch show explicit open-app refresh state; no silent provider switch.
 - Performance/request gates: navigation, glance render, drag, and render make 0 HTTP requests. Automatic main attempt at most once per configured refresh interval from last attempt, shared foreground/background. Separate endpoints at most hourly. Cosmetic settings changes make 0 HTTP requests. Fetch-affecting settings changes make at most one coalesced chain. ENTER makes one manual chain. Alert wake does not consume or starve a due fetch. Exactly one selected provider requested; MET+DWD sole paired exception; cap 500/provider/day.
@@ -69,7 +69,7 @@ Source plan: `DEVICE-FEEDBACK-2027-01-01.md`. Candidate 1.0.11 simulator gate re
 
 ## 1.0.11 device bugs 1-5, approved target Jan 1, 2027 12:46 PST
 
-Source diagnosis: `DEVICE-BUGS-1.0.11-2027-01-01.md`. 1.0.11 is uploaded to existing beta, Pending, Download enabled; public listing propagation pending at last check. Fixes below are approved target, not live. Implementation, simulator gate, complete unique app-page photos, Christopher approval before next upload, and Forerunner 970 device proof owed.
+Source diagnosis: `DEVICE-BUGS-1.0.11-2027-01-01.md`. 1.0.11 is uploaded to existing beta, Pending, Download enabled; public listing propagation pending at last check. Fixes below were implemented in simulator 57/57 and uploaded in 1.0.12 Pending; public listing still shows 1.0.11. Forerunner 970 device proof owed; simulator pass is not device proof.
 
 1. Icon scale: transparent background works. Regenerate launcher glyph from vector/high-res source, scale about 1.48x from 41x38 px to about 61x56 px inside 65x65 canvas, 2 px minimum side inset, transparent corners, no clipping. Store cover remains separate solid background.
 2. Glance fields: fields still missing on device. Make glance dependency graph glance-clean and minimal, no non-glance `Wx`/scheduler/`Scene` dependency from glance entry, preserve last-good glance snapshot through provider mismatch/E04, missing snapshot shows explicit Loading/E-code, never blank. Real fr970 simulator glance list and device photo required; foreground seed is not proof.
@@ -80,3 +80,8 @@ Source diagnosis: `DEVICE-BUGS-1.0.11-2027-01-01.md`. 1.0.11 is uploaded to exis
 ## Payment and public release
 
 Pro price target $4.99 one-time. Payment vendor/integration not settled or live in this spec. Donation route unresolved, not public-ready. No upload without Christopher approval after complete unique app-page photo set accurate to simulator/watch.
+
+
+## Touch drag navigation, approved next-version target Jan 1, 2027 1:10 PM PST
+
+Source spec: `TOUCH-DRAG-NAVIGATION.md`. Foreground finger-hold vertical drag moves current plus adjacent page with finger, partial adjacent visible, reverse across zero while held, release commit/cancel settle 120-280 ms. Axis lock separates vertical page drag from Hourly/Daily horizontal table drag. Table columns finger-follow, animated snap, momentum cap 2 columns. UP/DOWN use same settle renderer. Background fixed and drawn once; footer/dots translate with page. Navigation/drag/settle zero HTTP. Device frame budget p95 <=33 ms, max <=50 ms. Glance list remains system-owned. Not in 1.0.12; simulator and Forerunner 970 device video proof owed.
