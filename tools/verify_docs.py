@@ -15,12 +15,12 @@ for name in current:
    if re.search(pat,line,re.I) and not allow_context.search(line):
     errors.append(f'{name}:{i}: stale /{pat}/: {line[:180]}')
 required={
-'SPEC.md':['Open-Meteo default Free and Pro','MET Norway + DWD','NWS US hourly-only','3-hour','N/A','15/30/45/60','500 requests','Weather To Go fr970','Gap 11','Gap 13','exactly one selected provider','sole paired exception','Permutation'],
+'SPEC.md':['Open-Meteo default Free and Pro','MET Norway + DWD','NWS US hourly-only','3-hour','N/A','15/30/45/60','500 requests','Weather To Go fr970','Gap 11','Gap 13','exactly one selected provider','sole paired exception','Permutation','Device feedback','transparent RGBA','0 HTTP','p95 <=100 ms','Simulator and test coverage','real fr970 simulator glance list','native slide/ViewLoop'],
 'providers.html':['Open-Meteo, default','MET Norway + DWD','NWS','3-hour','500 requests','Gap 13','sole paired exception'],
-'settings.html':['15, 30, 45, or 60','No user payload-size','500 requests','Gap 13','sole paired exception'],
+'settings.html':['15, 30, 45, or 60','No user payload-size','500 requests','Gap 13','sole paired exception','Device feedback','0 HTTP requests','Simulator/test'],
 'alerts.html':['user-configured','Free: 1','Pro: 7'],
 'privacy.html':['never include email','Weather To Go fr970'],
-'DECISIONS.md':['Live beta','Candidate','Approved target','Historical','Gap 11','Gap 13','Exactly one selected provider','sole paired exception','permutation'],
+'DECISIONS.md':['Live beta','Candidate','Approved target','Historical','Gap 11','Gap 13','Exactly one selected provider','sole paired exception','permutation','D-20270101-DEVICE-FEEDBACK','simulator and test coverage'],
 }
 for name,terms in required.items():
  text=(R/name).read_text() if (R/name).exists() else ''
