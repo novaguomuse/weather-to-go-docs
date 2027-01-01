@@ -6,7 +6,7 @@ Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunne
 
 ## Truth state
 
-Live beta last verified in design records: 1.0.3 personal beta. Candidate 1.0.10 built Jan 1, 2027, upload status not verified in design records. Jan 1, 2027 provider, Gap 9, Gap 10, and Gap 11 decisions are approved target until Implementation proof is reported and Design verifies it. Gap 11 timezone/DST is approved, with implementation and device proof owed; it is not live yet.
+Live beta last verified in design records: 1.0.3 personal beta. Candidate 1.0.10 built Jan 1, 2027, upload status not verified in design records. Jan 1, 2027 provider, Gap 9, Gap 10, Gap 11, and Gap 13 decisions are approved target until Implementation proof is reported and Design verifies it. Gap 11 timezone/DST and Gap 13 single-selected-provider requests are approved, with implementation and device proof owed; neither is live yet.
 
 Approved target providers, default first: Open-Meteo default Free and Pro, MET Norway + DWD rain % one no-key provider, NWS US hourly-only, OpenWeatherMap BYOK, Pirate Weather BYOK.
 
@@ -28,3 +28,5 @@ GitHub Pages: https://novaguomuse.github.io/weather-to-go-docs/
 ## Documentation ownership
 
 Design Agent is sole documentation and GitHub Pages owner. Implementation Agent never edits documentation; it reports exact behavior, tests, proof, settings, and photos to Design. Every approved change uses a change packet and verification gate: `python3 tools/verify_docs.py`.
+
+Approved target request rule: exactly one selected provider is requested. MET Norway + DWD rain % is the sole paired exception, with DWD supplementing missing MET rain percent only. Blank, invalid, or failing selected provider has no substitute. Provider-switch generation gate, provider/location cache identity, and permutation host tests are required; proof owed, not live.

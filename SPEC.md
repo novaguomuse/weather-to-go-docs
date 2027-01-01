@@ -31,7 +31,10 @@ Paid Pro: same without Unlock Pro.
 
 Default first: Open-Meteo default Free and Pro, no key. MET Norway + DWD rain % through Bright Sky, one no-key provider. NWS US hourly-only, no key. OpenWeatherMap BYOK. Pirate Weather BYOK.
 
-- Selected provider only shown; no silent switch. Tomorrow selected provider only.
+- Gap 13 approved target: exactly one selected provider is requested across every screen, background refresh, Places, user alerts, AQI/UV separate endpoint, retry, pagination, cache refresh, and settings change. No consensus, comparison, fallback, substitute, prefetch, health-check, key-test, or Places-specific provider. MET Norway + DWD rain % is sole paired exception: DWD through Bright Sky supplements rain percent missing from MET only when that pair is selected. Every other selection means zero MET and zero DWD/Bright Sky requests.
+- Blank, invalid, expired, capped, rate-limited, unsupported-region, or failing selected provider: clear error/N/A or explicitly stale same-provider/same-location cache only; zero substitute-provider requests and saved selection preserved.
+- Provider switch increments fetch generation. No old-provider request after switch; old callbacks cannot store data or queue Places/AQI/alert/What Changed work. Cache and derived data carry provider and location identity; mismatched cache is invalidated or quarantined before display/comparison.
+- Permutation host-assertion tests required for every selected provider, screen, tier, trigger, Places, alerts, AQI, blank/invalid/failure, cache, background, and ordered provider-switch pair. Any non-selected weather host fails. Implementation and device proof owed; not live.
 - Main fetch setting 15/30/45/60 minutes. Separate endpoints fixed hourly.
 - Internal deterministic screen-driven payload/fetch optimization. User does not configure payload size or fetch duration. Today/tomorrow first. No fake hourly/horizon.
 - Internal cap 500 requests per provider per day. No user account-cap/billing warning.

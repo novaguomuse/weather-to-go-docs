@@ -17,6 +17,7 @@ Design Agent is sole documentation and GitHub Pages owner. Implementation Agent 
 - Candidate: 1.0.10 built Jan 1, 2027; upload status not verified in design records.
 - Approved target: Jan 1 decisions below. Do not claim live until Implementation completion report and Design verification.
 - Approved target: Gap 11 timezone/DST approved Jan 1, 2027 and sent to Implementation. Implementation and device proof owed; not live.
+- Approved target: Gap 13 single-selected-provider requests approved Jan 1, 2027 and sent to Implementation. Implementation, permutation host tests, and device proof owed; not live.
 
 ## Approved target decisions, Jan 1, 2027
 
@@ -33,6 +34,7 @@ Design Agent is sole documentation and GitHub Pages owner. Implementation Agent 
 | D-20270101-GAP9 | Canonical condition normalization approved; 25 conditions including N/A; same word/icon/background/alert semantics; unknown N/A; precip percent never overrides condition | Provider text/icon mismatch |
 | D-20270101-GAP10 | Provider Consensus removed completely; no agree percent, extra fetches, setting, storage, docs/store/preview claims; Tomorrow selected provider only | Providers agree percent |
 | D-20270101-GAP11 | Timezone/DST approved: epoch internally; forecast-location timezone for Hourly labels, Daily grouping, Today, Tomorrow, dayparts, Places, sunrise/sunset; DST 23/25-hour handling, repeated hour preserved, skipped hour not fabricated; cache identity invalidation; missing calendar/sunrise/sunset N/A | Watch-timezone grouping and fixed 24-hour day assumptions |
+| D-20270101-GAP13 | Exactly one selected provider requested across every screen, background job, Places, alerts, AQI, cache, retry, fallback, and provider switch; MET+DWD sole paired exception, DWD supplements missing MET rain percent only; blank/invalid/failing selected provider has no substitute; switch generation gate; provider/location cache identity; permutation host-assertion tests | Consensus cross-provider fetches, blank-key/invalid MET fallback, switch race, mixed-provider cache |
 | D-20270101-GAP12 | Design sole docs/GitHub Pages owner; change packet/manifest gate; Implementation completion contract; automated verification; Pages live verification; hourly Design coordination only during active implementation | Shared docs ownership |
 
 ## Historical / removed
