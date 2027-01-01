@@ -6,7 +6,7 @@ Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunne
 
 ## Truth state
 
-Live beta last verified in design records: 1.0.3 personal beta. Candidate 1.0.10 built Jan 1, 2027, upload status not verified in design records. Jan 1, 2027 provider, Gap 9, Gap 10, Gap 11, Gap 13, and device-feedback decisions are approved target until Implementation proof is reported and Design verifies it. Gap 11 timezone/DST, Gap 13 single-selected-provider requests, and the Jan 1 11:27 PST device-feedback plan are approved, with implementation, simulator/test proof, and device proof owed; none is live yet.
+Live beta last verified in design records: 1.0.3 personal beta. Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; upload in progress, not verified live. Forerunner 970 device proof owed. Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg.
 
 Approved target providers, default first: Open-Meteo default Free and Pro, MET Norway + DWD rain % one no-key provider, NWS US hourly-only, OpenWeatherMap BYOK, Pirate Weather BYOK.
 

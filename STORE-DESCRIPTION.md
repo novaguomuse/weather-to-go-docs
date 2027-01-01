@@ -1,6 +1,6 @@
 # Weather To Go store description draft
 
-Truth state: draft for approved target, not live listing copy. Do not paste to Garmin listing until implementation proof, complete photo set, and Christopher approval.
+Truth state: Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; upload in progress, not verified live. Forerunner 970 device proof owed. Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg. Draft copy below; do not claim live listing until upload/listing verified.
 
 Weather To Go is a complete weather app for Garmin Forerunner 970 that also helps you decide when to go out and the best time to go out.
 

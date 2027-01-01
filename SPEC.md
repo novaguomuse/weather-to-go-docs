@@ -1,6 +1,6 @@
 # Weather To Go spec
 
-Status: approved target Jan 1, 2027, with truth states in `DECISIONS.md`. Downloadable beta may differ until Implementation proof and upload approval.
+Status: approved target Jan 1, 2027, with truth states in `DECISIONS.md`. Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; upload in progress, not verified live. Forerunner 970 device proof owed. Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg.
 
 ## Product
 
@@ -34,14 +34,14 @@ Default first: Open-Meteo default Free and Pro, no key. MET Norway + DWD rain % 
 - Gap 13 approved target: exactly one selected provider is requested across every screen, background refresh, Places, user alerts, AQI/UV separate endpoint, retry, pagination, cache refresh, and settings change. No consensus, comparison, fallback, substitute, prefetch, health-check, key-test, or Places-specific provider. MET Norway + DWD rain % is sole paired exception: DWD through Bright Sky supplements rain percent missing from MET only when that pair is selected. Every other selection means zero MET and zero DWD/Bright Sky requests.
 - Blank, invalid, expired, capped, rate-limited, unsupported-region, or failing selected provider: clear error/N/A or explicitly stale same-provider/same-location cache only; zero substitute-provider requests and saved selection preserved.
 - Provider switch increments fetch generation. No old-provider request after switch; old callbacks cannot store data or queue Places/AQI/alert/What Changed work. Cache and derived data carry provider and location identity; mismatched cache is invalidated or quarantined before display/comparison.
-- Permutation host-assertion tests required for every selected provider, screen, tier, trigger, Places, alerts, AQI, blank/invalid/failure, cache, background, and ordered provider-switch pair. Any non-selected weather host fails. Implementation and device proof owed; not live.
+- Permutation host-assertion tests required for every selected provider, screen, tier, trigger, Places, alerts, AQI, blank/invalid/failure, cache, background, and ordered provider-switch pair. Any non-selected weather host fails. Implementation reported simulator proof in candidate 1.0.11; upload not verified live; device proof owed.
 - Main fetch setting 15/30/45/60 minutes. Separate endpoints fixed hourly.
 - Internal deterministic screen-driven payload/fetch optimization. User does not configure payload size or fetch duration. Today/tomorrow first. No fake hourly/horizon.
 - Internal cap 500 requests per provider per day. No user account-cap/billing warning.
 - Never email, links, version, unique/hashed/random identifier in provider requests. MET/NWS User-Agent exactly `Weather To Go fr970`. Other providers no custom User-Agent if Connect IQ allows omission.
 - Gap 9 approved target: canonical condition word/icon/background/alert semantics across providers; unknown/missing N/A; precip percent never overrides condition.
 - Gap 10 approved target: Provider Consensus removed completely.
-- Gap 11 timezone/DST approved target Jan 1, 2027: epoch internally; forecast-location timezone controls Hourly labels, Daily grouping, Today, Tomorrow, dayparts, Places, and sunrise/sunset; DST 23/25-hour days handled, repeated hour preserved, skipped hour not fabricated; watch timezone only verified current-location fallback; cache invalidates on provider/location/timezone identity change; missing calendar/sunrise/sunset N/A. Implementation and device proof owed; not live.
+- Gap 11 timezone/DST approved target Jan 1, 2027: epoch internally; forecast-location timezone controls Hourly labels, Daily grouping, Today, Tomorrow, dayparts, Places, and sunrise/sunset; DST 23/25-hour days handled, repeated hour preserved, skipped hour not fabricated; watch timezone only verified current-location fallback; cache invalidates on provider/location/timezone identity change; missing calendar/sunrise/sunset N/A. Implementation reported simulator proof in candidate 1.0.11; upload not verified live; device proof owed.
 
 ## Device feedback, approved target Jan 1, 2027 11:27 PST
 

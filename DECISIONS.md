@@ -14,11 +14,12 @@ Design Agent is sole documentation and GitHub Pages owner. Implementation Agent 
 ## Current state, Jan 1, 2027
 
 - Live beta last verified in design records: 1.0.3 personal beta, Pending, Download enabled.
-- Candidate: 1.0.10 built Jan 1, 2027; upload status not verified in design records.
+- Candidate: Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; upload in progress, not verified live. Forerunner 970 device proof owed.
+- Listing hero: Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg.
 - Approved target: Jan 1 decisions below. Do not claim live until Implementation completion report and Design verification.
-- Approved target: Gap 11 timezone/DST approved Jan 1, 2027 and sent to Implementation. Implementation and device proof owed; not live.
-- Approved target: Gap 13 single-selected-provider requests approved Jan 1, 2027 and sent to Implementation. Implementation, permutation host tests, and device proof owed; not live.
-- Approved target: device-feedback plan approved Jan 1, 2027 11:27 PST, including simulator and test coverage for Implementation self-verification. Implementation, simulator gate, and Forerunner 970 device proof owed; not live.
+- Approved target: Gap 11 timezone/DST approved Jan 1, 2027 and sent to Implementation. Implementation reported simulator proof in candidate 1.0.11; upload not verified live; device proof owed.
+- Approved target: Gap 13 single-selected-provider requests approved Jan 1, 2027 and sent to Implementation. Implementation reported simulator/permutation proof in candidate 1.0.11; upload not verified live; device proof owed.
+- Approved target: device-feedback plan approved Jan 1, 2027 11:27 PST, including simulator and test coverage for Implementation self-verification. Implementation reported simulator gate in candidate 1.0.11; upload not verified live; Forerunner 970 device proof owed.
 
 ## Approved target decisions, Jan 1, 2027
 

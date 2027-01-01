@@ -1,7 +1,17 @@
 # Listing assets manifest
 
-Status Jan 1, 2027: no current approved app-page photo set in public docs repo.
+Status Jan 1, 2027: corrected 1.0.11 app-page photo set ready; Christopher approved beta upload 12:19 PST; upload in progress, not verified live; Forerunner 970 device proof owed.
 
-Stale, do not use for current listing/docs: `assets/cover.png`, `assets/free-v108.jpg`, `assets/pro-v108.jpg`, `assets/pro-moods-v108.jpg`, `assets/free-screens.jpg`, `assets/pro-screens.jpg`. Visual inspection Jan 1, 2027 found MET/default-era footer text and, in Free/Pro sheets, Government alert text and Agree percent text. They are unreferenced by current pages pending regenerated unique set.
+Candidate: 1.0.11, commit 118baa7, tests 55/55, settings 38/38, simulator 36 states. Jan 1 Gaps and device-feedback implemented in simulator.
 
-Required before upload approval: Hero, Cover, Preview 01 Free, Preview 02 Pro, Preview 03 Moods, plus any Christopher-approved extras. Design visually verifies provider names, Free/Pro labels, no removed-feature text, no overlap, no text outside watch circle, no duplicates, accurate simulator/watch source, hashes recorded here.
+Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg.
+
+| Asset | Path | SHA-256 |
+|---|---|---|
+| Hero | `~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg` | `488737b09c1d4d37025a1ef2f0aa95b687ae31bcf5833066804f6ed2d8add3dd` |
+| Cover | `~/workspace/your_files/owm-weather-970/listing-v111/cover-500x500-v111.png` | `960e556e42aabb17c162689ff2e9fbc42d46fa59b5d3b855f698ca66cb8c37c8` |
+| Preview 01 Free | `~/workspace/your_files/owm-weather-970/listing-v111/preview-01-free-black-720-v111.jpg` | `8bff8a1db74b112e220c1391ada875ef7e4c26f3583eb39f4a8b1e1ce1f1b00d` |
+| Preview 02 Pro | `~/workspace/your_files/owm-weather-970/listing-v111/preview-02-pro-clear-720-v111.jpg` | `3f64003395575253c0ea9ce0441d6d4192b7a1bd99539659980f38d5c8464236` |
+| Preview 03 Moods | `~/workspace/your_files/owm-weather-970/listing-v111/preview-03-pro-moods-720-v111.jpg` | `156f6d5a7e0a6e255d020fc5959173465811e88729169bca92c994b97a0e5b32` |
+
+Stale, do not use: uncorrected `hero-1440x720-v111.jpg` and older v108 sheets with removed provider/feature text. They are unreferenced by current pages.

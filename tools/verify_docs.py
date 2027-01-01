@@ -20,7 +20,7 @@ required={
 'settings.html':['15, 30, 45, or 60','No user payload-size','500 requests','Gap 13','sole paired exception','Device feedback','0 HTTP requests','Simulator/test'],
 'alerts.html':['user-configured','Free: 1','Pro: 7'],
 'privacy.html':['never include email','Weather To Go fr970'],
-'DECISIONS.md':['Live beta','Candidate','Approved target','Historical','Gap 11','Gap 13','Exactly one selected provider','sole paired exception','permutation','D-20270101-DEVICE-FEEDBACK','simulator and test coverage'],
+'DECISIONS.md':['Live beta','Candidate','Approved target','Historical','Gap 11','Gap 13','Exactly one selected provider','sole paired exception','permutation','D-20270101-DEVICE-FEEDBACK','simulator and test coverage','1.0.11','118baa7','55/55','38/38','36 states','upload in progress, not verified live','device proof owed','hero-1440x720-v111-corrected.jpg'],
 }
 for name,terms in required.items():
  text=(R/name).read_text() if (R/name).exists() else ''
