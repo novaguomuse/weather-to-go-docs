@@ -1,6 +1,6 @@
 # Weather To Go touch drag navigation: feasibility, plan, spec
 
-Status: approved by Christopher Jan 1, 2027 1:10 PM PST as next-version target. Not in 1.0.12. Implementation, simulator proof, and Forerunner 970 device proof owed.
+Status: approved by Christopher Jan 1, 2027 1:10 PM PST as next-version target; glance/transition amendment approved Jan 1, 2027 1:30 PM PST and incorporated. Not in 1.0.12. Implementation, simulator proof, and Forerunner 970 device proof owed.
 
 Date: Jan 1, 2027. Device: Forerunner 970, 454x454 round AMOLED, Connect IQ API 6.0.3 device group, app `minApiLevel=4.2.0`, app type widget with glance.
 
@@ -271,3 +271,7 @@ Instrumentation for beta proof: count CONTINUE events, coalesced frames, `onUpda
 - Two-page translated draw cost is unknown until `oy` refactor and device timing. Worst case is Pro gradient plus Hourly/Daily/Trend/Air/Custom content.
 - `WatchUi.animate` callback timing and interruption behavior must be generation-guarded; `cancelAllAnimations` final-frame semantics make naive cancellation wrong.
 - BufferedBitmap pool capacity on fr970 unverified; rejected unless translated draw fails and device experiment proves it.
+
+## Approved glance/transition amendment, Jan 1, 2027 1:30 PM PST
+
+Approved target Jan 1, 2027 1:30 PM PST: glance/transition fix incorporated into touch drag. Glance icon unchanged; measured segment layout tries larger fonts (line 1 FONT_SMALL, line 2 FONT_TINY) with width/height/bbox fit; precip-percent segment stored by field role and drawn blue 0x4FC3F7, humidity/cloud percent normal, missing precip blue N/A, never fake 0%. Remove 1.0.12 clipped-reveal/black-fill transition and dead reveal path. Finger drag, swipe, UP, and DOWN use one offset renderer: fixed background drawn once, current plus adjacent translated/clipped in exact bands, footer/dots translate with page, snapshot frozen during motion, zero HTTP/storage/property recomputation per frame. Pro/custom background must not flash black; Free/All black exempt only because black at rest. Button settle target 250 ms, release settle 120-280 ms, device frame p95 <=33 ms/max <=50 ms. QA must reproduce 1.0.12 black transition, then pass cropped 454x454 pixel-sequence black-band/background/seam/footer/text assertions, pure tests, simulator matrix, and Forerunner 970 glance photo/video/frame log. Source: DEVICE-BUGS-1.0.12-2027-01-01.md plus TOUCH-DRAG-NAVIGATION.md. Not in 1.0.12; implementation and device proof owed, not live.
