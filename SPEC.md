@@ -14,18 +14,18 @@
 
 Free: Glance, Now, Hourly or 3-Hour, Daily, Trend, Air/UV, Alerts.
 
-Pro: Glance, Now, Best Today, Tomorrow, Hourly or 3-Hour, Daily, Trend, Air/UV, Custom, Alerts.
+Pro: Glance, Now, Today, Tomorrow, Hourly or 3-Hour, Daily, Trend, Air/UV, Custom, Alerts.
 
 Default order code: `N12HDGECA`. Alerts last by default.
 
-- Glance: maximum two text lines.
-- Now: big temperature and condition, blue precipitation chance, high/low, wind. Pro adds tiles, precipitation strip and one smart line.
-- Best Today: morning, afternoon and evening best activity windows. No ranking. Similar good hours merge. No good window is stated honestly.
-- Tomorrow: day headline, morning, afternoon and evening columns, best window.
-- Hourly: horizontal swipe columns. Hourly label only for real hourly data. Otherwise 3-Hour.
-- Daily: horizontal swipe day columns, high, low, blue precipitation chance.
+- Glance: same Free/Pro. Line 1 larger feels-like temp + full condition. Line 2 high/low + blue precip %.
+- Now: condition, big temperature, decision pill, Precip, High/Low, Wind and Feels like. Pro customization and smart line.
+- Today: Best overall time, Morning/Afternoon/Evening rows, passed dayparts filled and tagged Done. All-rain days say Rain all day, No dry time today, next dry time.
+- Tomorrow: Best overall time and reason, Morning/Afternoon/Evening rows. All-rain days say Rain all day, No dry time tomorrow, next dry time.
+- Hourly: drag carousel columns, vertical dividers only. Hourly label only for real hourly data. Otherwise 3-Hour.
+- Daily: drag carousel day columns, vertical dividers only, high, low, blue precipitation chance.
 - Trend: 12 hours default, 24 optional. Left temperature degrees, right precipitation chance percent.
-- Air/UV: labeled gauges and slots.
+- Air/UV: Air Quality word and AQI, Dew Point, UV Index, Humidity, native-style side arcs with value ticks.
 - Custom: Pro second Now-style screen, six configurable cells.
 - Alerts: government alerts where provider supplies them, free 1 rain-start alert, Pro up to 7 rules with lead times.
 
@@ -34,13 +34,13 @@ Default order code: `N12HDGECA`. Alerts last by default.
 - MET Norway: default, no key, CC BY 4.0 attribution.
 - OpenWeatherMap: user own key. One Call hourly when key supports it. Free 3-hour fallback labeled honestly.
 - NWS: US only, no key.
-- Open-Meteo: Free only, locked for Pro/trial. Version 1.0.4 built not uploaded removes commercial key field and locks Open-Meteo when Pro is on, E11, because paid Pro must not sell Open-Meteo access. Legal gate: verify free endpoint inside a listing with paid Pro unlock is allowed, or obtain written exception/commercial licence/separate free listing before public paid release.
+- Open-Meteo: Free only, locked for Pro/trial. No commercial key field. Locked when Pro is on, E11, because paid Pro must not sell Open-Meteo access. Legal gate: verify free endpoint inside a listing with paid Pro unlock is allowed, or obtain written exception/commercial licence/separate free listing before public paid release.
 - No silent provider switching. Source label shows provider that produced cached data.
 - Missing fields show labeled missing values or error codes, never invented data.
 
 ## Pro value
 
-Pro is decision help plus dynamic background colors, not basic data locking: dynamic moods for clear, broken clouds, overcast/fog, rain, thunderstorm, snow, clear night and sunset/sunrise; Best Today, Tomorrow, Custom, slot customization, custom hex colors, activity profile, value preferences, strictness, avoid code, places compare, provider consensus, what changed, weekend headline, leave-by and custom alerts.
+Pro is decision help plus dynamic background colors, not basic data locking: dynamic moods for clear, broken clouds, overcast/fog, rain, thunderstorm, snow, clear night and sunset/sunrise; Today, Tomorrow, Custom, slot customization, custom hex colors, activity profile, value preferences, strictness, avoid code, places compare, provider consensus, what changed, weekend headline, leave-by and custom alerts.
 
 ## Trial and payment status
 

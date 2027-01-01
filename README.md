@@ -2,7 +2,7 @@
 
 Public documentation only. No app source code in this repository.
 
-Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunner 970. Simple weather first. Free always uses a black background. Pro adds dynamic background colors by condition and time, Best Today, Tomorrow, Custom, places, provider consensus, what changed, custom hex colors, customization and more alerts.
+Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunner 970. Simple weather first. Free always uses a black background. Pro adds dynamic background colors by condition and time, Today, Tomorrow, Custom, places, provider consensus, what changed, custom hex colors, customization and more alerts.
 
 ## Read online
 
@@ -22,7 +22,7 @@ GitHub Pages: https://novaguomuse.github.io/weather-to-go-docs/
 
 ## Status
 
-Personal beta 1.0.3 uploaded Dec 31, 2026, Garmin Status Pending, Download enabled, latest 1.0.3, device proof pending. Version 1.0.4 built not uploaded Dec 31, 2026: Open-Meteo Free only no-key locked Pro E11, commercial key setting removed, 66 settings, top Provider/OWM key/One Call, black G2A launcher, MET/NWS E04 diagnostics. No upload without owner approval and device proof gate. Beta: https://apps.garmin.com/apps/cd39a173-1626-4fd4-a0a1-fdfc77cf0fd9 . Public release, wider watch support and payment are not live yet. Beta includes a local 14-day Pro trial state and opt-out for testing; public trial funnel and anti-reset are not live.
+Personal beta 1.0.3 uploaded Dec 31, 2026, Garmin Status Pending, Download enabled, latest 1.0.3, device proof pending. Versions 1.0.4 to 1.0.7 built not uploaded Dec 31, 2026. Latest built 1.0.7: Free black, Pro dynamic/custom hex, 60 settings. Visual QA failed 1.0.7, 1.0.8 fixes in progress, final settings count and previews pending. No upload without owner approval and device proof gate. Beta: https://apps.garmin.com/apps/cd39a173-1626-4fd4-a0a1-fdfc77cf0fd9 . Public release, wider watch support and payment are not live yet. Beta includes a local 14-day Pro trial state and opt-out for testing; public trial funnel and anti-reset are not live.
 
 ## Documentation rule
 
