@@ -50,3 +50,9 @@ Precompute/minimize-latency principle approved Jan 1, 2027 1:31 PM PST: immutabl
 ## 1.0.13 and listing copy sync, Jan 1, 2027
 
 1.0.13 uploaded to existing personal beta, Pending, propagation pending; Additional Information still shows 1.0.12 at last check. Commit d721d53, tests 58/58 reported; Forerunner 970 device proof owed. Canonical Description (1594/4000 characters) and What's New (629/4000 characters), spaces and newlines included, are in `STORE-DESCRIPTION.md` and enforced by `tools/verify_docs.py` (D-20270101-LISTING-COPY-SYNC). Submitted app-page text UNVERIFIED until read back from the live listing.
+
+## 1.0.13 feedback: approved bug fixes, redesign pending review Jan 1, 2027
+
+Christopher approved resolved bugs sent to Implementation Jan 1, 2027 3:29 PM PST. Approved target, not live: UP/DOWN button delay fix (snapshot precomputed at rest, O(1) button handler, 180 ms settle, queue/reverse presses, zero lookup counters, frame p95 <=33 ms/max <=50 ms); horizontal Hourly/Daily crash fix (exact exception unverified, reproduce with counters, coalesce CONTINUE, table snapshot/draw lists, freeze balance, merged-span/clip guards, 50 drags each device proof); Trend at least 3 Y labels each side with padded nice domain (photo 47-51 becomes 45/49/53, precip 100/50/0); gradient banding prototype dithered BufferedBitmap first, ordered dither fallback, device A/B. Source: `DEVICE-FEEDBACK-1.0.13-REDESIGN.md`.
+
+Visual redesign pending Christopher review, not approved, not sent as redesign screens, not live: Now/Today/Tomorrow simplification, smart Today/Tomorrow lines and gating, Hourly/Daily legend removal and wind icon/unit, modern 25-condition icon family. Finger drag works and Air looks good on 1.0.13 device feedback; preserve both.
