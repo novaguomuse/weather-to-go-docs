@@ -46,6 +46,23 @@ for ref in refs:
   h=hashlib.sha256(p.read_bytes()).hexdigest()
   if h in hashes and hashes[h]!=ref: errors.append(f'duplicate photo content {hashes[h]} and {ref}')
   hashes[h]=ref
+
+# Canonical app-page copy: Description and What's New, each max 4000 chars incl spaces/newlines
+store=(R/'STORE-DESCRIPTION.md').read_text() if (R/'STORE-DESCRIPTION.md').exists() else ''
+copy_counts={}
+for label,marker in [('Description','DESCRIPTION'),("What's New",'WHATSNEW')]:
+ m=re.search(r'<!-- '+marker+r':START -->\n(.*?)\n<!-- '+marker+r':END -->',store,re.S)
+ if not m:
+  errors.append(f'STORE-DESCRIPTION.md: missing canonical {label} block'); continue
+ block=m.group(1); copy_counts[label]=len(block)
+ if len(block)>4000: errors.append(f'STORE-DESCRIPTION.md: {label} {len(block)} chars exceeds 4000')
+ for pat in stale:
+  if re.search(pat,block,re.I): errors.append(f'STORE-DESCRIPTION.md: canonical {label} stale /{pat}/')
+ for term in ['Open-Meteo','MET Norway + DWD','NWS','OpenWeatherMap','Pirate']:
+  if term not in block and label=='Description': errors.append(f'STORE-DESCRIPTION.md: canonical Description missing {term!r}')
+for term in ['4000','UNVERIFIED','1.0.13','d721d53','58/58']:
+ if term not in store: errors.append(f'STORE-DESCRIPTION.md: missing required {term!r}')
+
 if errors:
  print('FAIL'); print('\n'.join(errors)); sys.exit(1)
-print(f'PASS current surfaces={len(current)} local_refs={len(refs)} stale_patterns={len(stale)}')
+print(f"PASS current surfaces={len(current)} local_refs={len(refs)} stale_patterns={len(stale)} description_chars={copy_counts.get('Description')} whatsnew_chars={copy_counts.get(chr(87)+'hat'+chr(39)+'s New')} limit=4000")
