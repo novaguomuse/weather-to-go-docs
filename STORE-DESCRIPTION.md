@@ -3,7 +3,7 @@
 Weather To Go is a complete weather app that also helps you decide when to go out.
 
 FREE
-- Glance + 6 screens: Now, Hourly, Daily, Graph, Air / UV, Alerts
+- Glance + 6 weather screens: Now, Hourly, Daily, Graph, Air / UV, Alerts, plus an Unlock Pro screen
 - Current weather, feels like, high/low, wind, humidity
 - Forecast by hour and by day
 - Graph of temperature + chance of precipitation for next 12 hours
@@ -28,7 +28,24 @@ PRO, free 14-day trial on by default, no payment required
 - Graph: show next 24 hours, or choose your own number of hours
 - 7 customizable alerts, with advance warning times
 - Background color changes with weather and time of day
-- Customize text and background colors
+- Choose a color preset, including all black, or customize text and background colors
 
 
 Simple first. Custom when you want it.
+
+HELP AND DOCUMENTATION
+- Setup, settings, weather sources, alerts, and troubleshooting:
+https://novaguomuse.github.io/weather-to-go-docs/
+- Questions or problems: use Contact Developer on this page. Include your watch model and, if you want a reply, your email address.
+
+PAYING FOR PRO
+- Pro is a one-time $4.99 purchase through KiezelPay. No subscription.
+- Open the Unlock Pro screen, the last Free screen, or Unlock Pro at the top of settings. Your watch shows a QR code, a 6-digit code, and the payment address.
+- Scan the QR code, or go to https://kzl.io/code and enter the 6-digit code. Pay with PayPal or payment card.
+- Keep your phone nearby. Pro unlocks automatically, usually within a few minutes.
+- Already paid? Do not pay again. Go to https://kzl.io/unlock and enter the code on your watch plus the email address used for your original purchase.
+- Payment help and refunds: KiezelPay support, https://api.kiezelpay.com/faq
+
+SUPPORT DEVELOPMENT
+- Enjoying Weather To Go? A review helps other Garmin users find it.
+- Optional donations help support development: [donation link to be added]
