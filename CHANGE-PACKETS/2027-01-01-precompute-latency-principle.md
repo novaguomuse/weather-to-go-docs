@@ -1,0 +1,9 @@
+# Weather To Go precompute/minimize-latency principle
+
+Date: Jan 1, 2027 1:31 PM PST. Design documentation only; no code or Implementation message in this packet.
+
+Truth state: approved next-version target, not in 1.0.12, implementation and Forerunner 970 device proof owed, not live. 1.0.12 remains uploaded beta Pending, Download enabled, public listing propagation pending and still shows 1.0.11 at last verified check.
+
+Precompute all visible screens to minimize latency: immutable render snapshots (layout, text segments/fonts/colors, measured bboxes, background/gradient, table/graph/Air geometry, footer/dots) built on foreground entry and invalidated/rebuilt only on data, settings, tier/page-list/order, provider/location/timezone/unit/color/footer, table-anchor, or relevant time-bucket change; atomic generation swap at rest/after settle, never mutate in-use generation. Drag/settle/button frames only select prepared current/adjacent snapshots, compute offset/seam/clip bands, early-skip, and draw; zero storage/property/provider/HTTP/layout/text-measurement/formatting/ranking/timezone/page-list/config/color/table-anchor recompute per frame. Memory/build-time tradeoff measured and reported; prepared draw lists required, no full-screen bitmap assumption. QA/simulation must assert zero-work counters plus input-to-frame, axis-lock, p50/p95/max onUpdate, settle duration/frame count, dropped/coalesced frames, and safety-finalize count in simulator and Forerunner 970 device proof.
+
+Documentation updated: TOUCH-DRAG-NAVIGATION, DEVICE-BUGS-1.0.12, DECISIONS, SPEC, README, index/how-to-use/settings/changelog/support, STORE-DESCRIPTION, LISTING-ASSETS, verify requirements. Existing glance/transition docs commit c6ad59d coordinated; this packet amends it without changing truth state.

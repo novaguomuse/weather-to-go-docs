@@ -19,3 +19,5 @@ Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), M
 Stale, do not use: uncorrected `hero-1440x720-v111.jpg` and older v108 sheets with removed provider/feature text. They are unreferenced by current pages.
 
 1.0.11 device bugs 1-5 approved target Jan 1, 2027 12:46 PST: larger transparent icon glyph, glance fields, Open-Meteo E04, provider switch, too-fast native slide/custom 250 ms prototype. Do not claim fixes in listing copy until implemented, simulator gate passed, complete unique photos shown, Christopher approves next upload, and device proof is complete.
+
+Precompute/minimize-latency principle approved Jan 1, 2027 1:31 PM PST: immutable render snapshots for all visible screens are prepared before interaction from data/settings/page-list state; drag/settle frames only offset/clip/draw prepared content, with zero storage/property/provider/layout/measurement/recompute, proven by counters and timing in simulator and on device. No full-screen bitmap assumption. Do not claim in listing copy until implemented, counter/timing QA passed, complete unique photos shown, Christopher approves upload, and device proof complete.

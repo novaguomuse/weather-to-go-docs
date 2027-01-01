@@ -1,6 +1,6 @@
 # Weather To Go touch drag navigation: feasibility, plan, spec
 
-Status: approved by Christopher Jan 1, 2027 1:10 PM PST as next-version target; glance/transition amendment approved Jan 1, 2027 1:30 PM PST and incorporated. Not in 1.0.12. Implementation, simulator proof, and Forerunner 970 device proof owed.
+Status: approved by Christopher Jan 1, 2027 1:10 PM PST as next-version target; glance/transition amendment approved Jan 1, 2027 1:30 PM PST and incorporated; precompute/minimize-latency principle added Jan 1, 2027 1:31 PM PST. Not in 1.0.12. Implementation, simulator proof, and Forerunner 970 device proof owed.
 
 Date: Jan 1, 2027. Device: Forerunner 970, 454x454 round AMOLED, Connect IQ API 6.0.3 device group, app `minApiLevel=4.2.0`, app type widget with glance.
 
@@ -18,7 +18,7 @@ Reference video: `workspace/user/media_library/video/4f/4fe62fb330fa324f54c7506d
 | Glance-list finger-follow inside Weather To Go | No | Glance list and opening transition are system-owned; foreground app only |
 | Full-screen bitmap pages | Possible, not recommended | Memory, purge, allocation hitch, stale snapshot risk; see below |
 
-Recommendation: custom one-view offset renderer. It is the only route that gives exact native-like hold, partial adjacent, reversal, wrap, custom order/exclusions, dots/footer, and table axis arbitration.
+Recommendation: custom one-view offset renderer over precomputed immutable screen snapshots. It is the only route that gives exact native-like hold, partial adjacent, reversal, wrap, custom order/exclusions, dots/footer, and table axis arbitration without looking up or populating data, layout, or background colors during the drag.
 
 ## Verified current code
 
@@ -127,14 +127,14 @@ Keep existing table pixel carousel, with these changes:
 
 ## Architecture
 
-### Recommended: one view, translated draw, snapshot at gesture start
+### Recommended: one view, translated draw, all screens precomputed before interaction
 
 State on `WeatherView`:
 
 - `page` anchor index, unchanged during drag.
 - `dragY` Number, `-454..454`.
 - `dragTargetY`, `dragCommitDelta` (`-1, 0, 1`), `gestureGeneration`.
-- Cached snapshot for gesture/settle: page list array, current/adjacent page ids, `cur/hr/dy/air` array references, scene/custom colors, footer strings/age, table offsets. No `Application.Storage.getValue`, `Wx.config`, `pageList()`, property reads, or time formatting per CONTINUE frame.
+- Precomputed immutable render snapshots for every visible screen, prepared before interaction. Gesture/settle only selects the current/adjacent snapshots from the active generation. No `Application.Storage.getValue`, `Wx.config`, `pageList()`, property reads, provider work, layout, text measurement, formatting, ranking, timezone, color derivation, table anchoring, or other recompute per CONTINUE/settle/button frame.
 
 Delegate state:
 
@@ -157,6 +157,39 @@ Gradient cost control:
 - Rest: 96 bands as today.
 - Drag/settle: start with 48 bands. Acceptance requires side-by-side simulator diff and device video showing no visible banding jump at settle end. If 48 bands visibly pop, use 96 and meet frame budget by element skipping/snapshot caching instead.
 - Do not draw gradient twice for two pages. Background is fixed.
+
+### Precompute/minimize-latency principle, Jan 1, 2027 1:31 PM PST
+
+Christopher principle: like native Weather, screens should already be computed and ready before a drag. During drag the app must not look up data, populate screens, derive background colors, measure/layout text, or rebuild page content. Minimize latency is a key principle for implementation, QA coverage, and simulation, not an optimization to add after screenshots pass.
+
+Immutable render snapshot per visible screen:
+
+- Build snapshots for all visible screens in the active Free/trial/Pro page list, including custom order/exclusions and Unlock when shown. Current and both wrap neighbors are built first; remaining visible screens complete during warm-up before QA drag proof. Any memory-driven reduction below all visible screens must be measured, reported, and explicitly approved; never silently fall back to per-frame population.
+- Snapshot content is prepared draw data, not live references that page code re-derives: page id/order, background scene/preset/custom colors and gradient band colors, text segments with font/color/measured width/height/bbox, icon id/position, pills/dividers, Hourly/Daily visible columns/rows/cells, graph points/bars/axes, Air arcs/markers, Custom fields, Alerts rows, footer text/age/stale state, dots active/total, table offsets/anchors, and clip/early-skip bounds.
+- Snapshots are immutable for a generation. Render code must not mutate snapshot, navigation, table, or data state while drawing.
+- Prepared draw lists are the required route. Do not assume full-screen bitmaps. Bitmaps remain rejected unless a separate device experiment proves graphics-pool capacity, purge behavior, allocation time, memory, and pixel fidelity; precompute does not authorize bitmap pages.
+
+When to build and invalidate:
+
+- Build/warm on foreground entry after cached data is loaded, after a data refresh completes, and after settings/tier/page-list/order/provider/location/timezone/unit/color/footer/table-anchor changes.
+- Time-dependent content invalidates by relevant time bucket or timestamp, for example minute/footer-age/now-marker/alert-lead changes, not by drag frame.
+- Page change by drag, swipe, UP, or DOWN does not itself trigger snapshot rebuild; destination and adjacent screens were already prepared. Table scroll/snap may prepare the newly visible table window after motion completes, but horizontal drag frames draw prepared columns/cells only.
+- Each generation carries identity from data/settings/page-list/provider/location/timezone/unit/color/footer/table/time-bucket inputs. Build a new generation off the motion path and atomically swap at rest or after settle completes. If data/settings arrive during drag/settle, queue the pending generation, finish motion with the frozen generation, then swap. If the page list becomes invalid, cancel to a valid anchor first, then swap. Never mutate or partially replace the in-use generation.
+- Build scheduling must avoid entry jank: current plus wrap neighbors first, then remaining visible screens incrementally if needed. Report warm-up/build time per screen and total, snapshot primitive counts, estimated/measured heap bytes, and headroom by Free/Pro. First axis-lock/drag frame must not pay adjacent-screen build cost.
+
+Drag/settle frame contract:
+
+- Allowed per frame: read gesture offset/velocity state, select prepared current/adjacent snapshots, compute `oy`, seam, and clip bands, early-skip prepared primitives outside the visible band, issue draw calls for prepared background/content/footer/dots.
+- Forbidden per CONTINUE/settle/button frame: storage reads/writes, property reads, provider/HTTP work, page-list/config computation, layout, text measurement, text/time/number formatting, ranking/slot computation, timezone conversion, scene/color derivation, table anchoring/clamping that mutates state, graph/Air geometry recompute, and snapshot rebuild.
+- Background is prepared in the snapshot generation and drawn once fixed to screen. It is not looked up or derived during motion, and Pro/custom must not flash black.
+
+Counters and timing QA:
+
+- Instrument counters that must be zero during every drag CONTINUE, settle, swipe, UP, and DOWN frame after warm-up: `storageReads`, `storageWrites`, `propertyReads`, `providerCalls`, `httpRequests`, `pageListCalls`, `configCalls`, `layoutCalls`, `textMeasureCalls`, `formatCalls`, `rankingCalls`, `timezoneCalls`, `colorDeriveCalls`, `tableAnchorCalls`, `snapshotBuilds`, `generationSwaps`.
+- Record draw primitive count, early-skipped primitive count, gradient rectangle count, input-to-first-frame latency, axis-lock frame time, `onUpdate` p50/p95/max, settle duration, distinct offset frame count, dropped/coalesced frame count, and safety-finalize count.
+- Simulator QA must run the counter/timing assertions with the pixel-sequence matrix for all visible page pairs, Free/Pro/custom, wrap, Hourly/Daily horizontal and diagonal gestures. Static screenshots without counters/timing do not pass.
+- Device QA on Forerunner 970 must log the same counters/timing with video for worst-case pages. Simulator pass is not device proof.
+- Mutation test: change storage/properties/data/settings mid-drag and mid-settle; active generation pixels/footer/background/page list must stay frozen, zero-work counters stay zero, pending generation swaps only after settle/rest.
 
 ### Rejected: ViewLoop
 
@@ -199,9 +232,10 @@ Targets, measured on fr970 device, not simulator:
 | Settle animation | 120 to 280ms, no dropped final frame, no callback-missed stuck offset |
 | HTTP during drag/settle/navigation | 0 |
 | Storage/property reads per CONTINUE frame | 0 after gesture snapshot |
-| Extra heap for gesture state/snapshot references | Report exact simulator/device memory delta; no full-screen bitmap allocation |
+| Extra heap for all visible screen snapshots | Report exact simulator/device memory delta, per-screen primitive/byte counts, warm-up/build time, and headroom by Free/Pro; no full-screen bitmap allocation assumed |
+| Per-frame lookup/population work | Zero storage/property/provider/layout/measurement/formatting/ranking/timezone/config/color/table-anchor counters during drag/settle/button frames |
 
-Instrumentation for beta proof: count CONTINUE events, coalesced frames, `onUpdate` duration histogram or p95/max, axis-lock time, settle duration, page commit/cancel. Keep instrumentation out of production or behind existing beta footer/debug flag if Christopher approves.
+Instrumentation for beta proof: count CONTINUE events, coalesced/dropped frames, `onUpdate` p50/p95/max, input-to-first-frame latency, axis-lock time, settle duration/frame count, page commit/cancel, safety finalizes, snapshot generation/build time/memory, and every zero-work counter in the precompute principle. Keep instrumentation out of production or behind existing beta footer/debug flag if Christopher approves.
 
 ## Implementation plan
 
@@ -214,8 +248,8 @@ Instrumentation for beta proof: count CONTINUE events, coalesced frames, `onUpda
 3. Delegate integration:
    - Vertical drag offset, swipe suppression token, tap no-op proof, button settle through same renderer, generation-token callback guard.
    - Horizontal table animated snap and axis arbitration.
-4. Snapshot/cache frame path:
-   - Gesture-start snapshot, no per-frame storage/config/pageList, element early-skip, gradient band policy.
+4. Precomputed snapshot frame path:
+   - Build immutable snapshots for all visible screens on entry/data/settings/page-list invalidation; atomic generation swap at rest/after settle; no per-frame storage/property/provider/layout/measurement/recompute; element early-skip; gradient band policy; counters/timing/memory report.
 5. Simulator proof:
    - Scripted seed offsets and page pairs, Free black and Pro moods, Hourly/Daily diagonal gestures simulated through pure state tests plus screenshot states.
    - Simulator mouse drag if available, but label it simulator input proof only.
@@ -247,11 +281,12 @@ Instrumentation for beta proof: count CONTINUE events, coalesced frames, `onUpda
 - Free black, Pro clear/rain/snow/custom gradient.
 - Hourly/Daily horizontal offsets and vertical page drag from table.
 - Settings custom order/exclusions adjacent page correctness.
+- Precompute counters: after warm-up, all zero-work counters remain zero for every drag/settle/swipe/UP/DOWN frame and every visible page pair; snapshot generation frozen under mid-motion storage/property/data/settings mutation; pending generation swaps after settle/rest; build time/memory/headroom reported.
 
 ### Device
 
 - Video proof listed in plan step 6.
-- Frame budget table met on worst-case pages.
+- Frame budget table and zero-work counter contract met on worst-case pages, with input-to-first-frame and axis-lock latency logged.
 - No double page move from drag plus swipe.
 - No tap refresh, no ENTER/BACK regression.
 - No HTTP request during navigation/drag/settle, verified by requested-host log or fetch timestamp unchanged.
@@ -274,4 +309,6 @@ Instrumentation for beta proof: count CONTINUE events, coalesced frames, `onUpda
 
 ## Approved glance/transition amendment, Jan 1, 2027 1:30 PM PST
 
-Approved target Jan 1, 2027 1:30 PM PST: glance/transition fix incorporated into touch drag. Glance icon unchanged; measured segment layout tries larger fonts (line 1 FONT_SMALL, line 2 FONT_TINY) with width/height/bbox fit; precip-percent segment stored by field role and drawn blue 0x4FC3F7, humidity/cloud percent normal, missing precip blue N/A, never fake 0%. Remove 1.0.12 clipped-reveal/black-fill transition and dead reveal path. Finger drag, swipe, UP, and DOWN use one offset renderer: fixed background drawn once, current plus adjacent translated/clipped in exact bands, footer/dots translate with page, snapshot frozen during motion, zero HTTP/storage/property recomputation per frame. Pro/custom background must not flash black; Free/All black exempt only because black at rest. Button settle target 250 ms, release settle 120-280 ms, device frame p95 <=33 ms/max <=50 ms. QA must reproduce 1.0.12 black transition, then pass cropped 454x454 pixel-sequence black-band/background/seam/footer/text assertions, pure tests, simulator matrix, and Forerunner 970 glance photo/video/frame log. Source: DEVICE-BUGS-1.0.12-2027-01-01.md plus TOUCH-DRAG-NAVIGATION.md. Not in 1.0.12; implementation and device proof owed, not live.
+Approved target Jan 1, 2027 1:30 PM PST: glance/transition fix incorporated into touch drag. Glance icon unchanged; measured segment layout tries larger fonts (line 1 FONT_SMALL, line 2 FONT_TINY) with width/height/bbox fit; precip-percent segment stored by field role and drawn blue 0x4FC3F7, humidity/cloud percent normal, missing precip blue N/A, never fake 0%. Remove 1.0.12 clipped-reveal/black-fill transition and dead reveal path. Finger drag, swipe, UP, and DOWN use one offset renderer: fixed background drawn once, current plus adjacent translated/clipped in exact bands, footer/dots translate with page, precomputed immutable snapshots frozen during motion, zero HTTP/storage/property/layout/measurement/recompute per frame. Pro/custom background must not flash black; Free/All black exempt only because black at rest. Button settle target 250 ms, release settle 120-280 ms, device frame p95 <=33 ms/max <=50 ms. QA must reproduce 1.0.12 black transition, then pass cropped 454x454 pixel-sequence black-band/background/seam/footer/text assertions, pure tests, simulator matrix, and Forerunner 970 glance photo/video/frame log. Source: DEVICE-BUGS-1.0.12-2027-01-01.md plus TOUCH-DRAG-NAVIGATION.md. Not in 1.0.12; implementation and device proof owed, not live.
+
+Precompute/minimize-latency principle approved Jan 1, 2027 1:31 PM PST: immutable render snapshots for all visible screens are prepared before interaction from data/settings/page-list state; drag/settle frames only offset/clip/draw prepared content, with zero storage/property/provider/layout/measurement/recompute, proven by counters and timing in simulator and on device. No full-screen bitmap assumption. Source: Christopher Jan 1, 2027 1:31 PM PST. Not in 1.0.12; implementation and device proof owed, not live.
