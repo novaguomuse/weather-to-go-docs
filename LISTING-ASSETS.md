@@ -1,6 +1,6 @@
 # Listing assets manifest
 
-Status Jan 1, 2027: corrected 1.0.11 app-page photo set ready; Christopher approved beta upload 12:19 PST; upload in progress, not verified live; Forerunner 970 device proof owed.
+Status Jan 1, 2027: corrected 1.0.11 app-page photo set ready; Christopher approved beta upload 12:19 PST; uploaded to existing beta, Pending, public propagation pending; Forerunner 970 device proof owed.
 
 Candidate: 1.0.11, commit 118baa7, tests 55/55, settings 38/38, simulator 36 states. Jan 1 Gaps and device-feedback implemented in simulator.
 
@@ -15,3 +15,5 @@ Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), M
 | Preview 03 Moods | `~/workspace/your_files/owm-weather-970/listing-v111/preview-03-pro-moods-720-v111.jpg` | `156f6d5a7e0a6e255d020fc5959173465811e88729169bca92c994b97a0e5b32` |
 
 Stale, do not use: uncorrected `hero-1440x720-v111.jpg` and older v108 sheets with removed provider/feature text. They are unreferenced by current pages.
+
+1.0.11 device bugs 1-5 approved target Jan 1, 2027 12:46 PST: larger transparent icon glyph, glance fields, Open-Meteo E04, provider switch, too-fast native slide/custom 250 ms prototype. Do not claim fixes in listing copy until implemented, simulator gate passed, complete unique photos shown, Christopher approves next upload, and device proof is complete.

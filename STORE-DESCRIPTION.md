@@ -1,6 +1,6 @@
 # Weather To Go store description draft
 
-Truth state: Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; upload in progress, not verified live. Forerunner 970 device proof owed. Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg. Draft copy below; do not claim live listing until upload/listing verified.
+Truth state: Candidate 1.0.11, commit 118baa7: Implementation reports tests 55/55, settings 38/38, simulator 36 states; Jan 1 Gaps and device-feedback implemented in simulator. Christopher approved beta upload Jan 1, 2027 12:19 PST; uploaded to existing beta, Pending, public propagation pending. Forerunner 970 device proof owed. Corrected hero provider copy: Weather providers: No key: Open-Meteo (default), MET + DWD, NWS. Your key: OpenWeatherMap, Pirate. Asset: ~/workspace/your_files/owm-weather-970/listing-v111/hero-1440x720-v111-corrected.jpg. Draft copy below; public listing propagation pending, do not claim public listing flipped until verified.
 
 Weather To Go is a complete weather app for Garmin Forerunner 970 that also helps you decide when to go out and the best time to go out.
 
@@ -26,3 +26,5 @@ Attribution: Weather data: MET Norway. Precipitation probability: Deutscher Wett
 Help and docs: https://novaguomuse.github.io/weather-to-go-docs/
 
 Payment, donation, support contact, and public-release copy are not final in this draft.
+
+1.0.11 device bugs 1-5 approved target Jan 1, 2027 12:46 PST: larger transparent icon glyph, glance fields, Open-Meteo E04, provider switch, too-fast native slide/custom 250 ms prototype. Do not claim fixes in listing copy until implemented, simulator gate passed, complete unique photos shown, Christopher approves next upload, and device proof is complete.
