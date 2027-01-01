@@ -38,7 +38,7 @@ Audit compared surfaces against these Jan 1, 2027 decisions:
 - Internal cap 500 requests per provider per day, all providers. No user-facing OpenWeatherMap account-cap or billing warning.
 - Gap 9 condition normalization approved: one canonical condition word/icon/background/alert semantics across providers; unknown/missing N/A; precip percent never overrides condition.
 - Gap 10 Provider Consensus removal approved: no Providers agree percent, no consensus fetches/setting/docs/store/preview claims. Tomorrow uses selected provider only.
-- Gap 11 timezone/DST still pending research and Christopher approval. Docs must not claim it resolved before approval and proof.
+- Gap 11 timezone/DST was pending at audit time; Christopher approved it Jan 1, 2027 after research. Docs label it approved target until implementation and device proof.
 
 ## Current repository state verified Jan 1, 2027
 
@@ -360,7 +360,7 @@ Before asking Christopher to approve upload, Design shows:
 - All photos used on app page: Hero, Cover, Preview 01 Free, Preview 02 Pro, Preview 03 Moods, plus any additional approved previews/icons.
 - Photo accuracy statement: simulator or device source, seed/state, known differences.
 - Stale-claim gate result.
-- Known unresolved items, including Gap 11 if still pending.
+- Known unresolved items, including Gap 11 implementation/device proof until reported and verified.
 
 No upload without Christopher approval after complete photo set.
 
@@ -410,7 +410,7 @@ Do not execute until Christopher approves Gap 12 proposal/cleanup.
 - [ ] Add stale rule: provider latest not stale; stale only overdue app cache.
 - [ ] Add Gap 9 canonical condition summary after implementation proof; before proof label approved target.
 - [ ] Add Gap 10 removal summary after implementation proof; before proof label approved target.
-- [ ] Keep Gap 11 labeled pending until research, approval, implementation, proof.
+- [x] Keep Gap 11 labeled approved target until implementation and device proof; research and approval completed Jan 1, 2027.
 - [ ] Update settings docs from current build report only; remove Forecast hours/days, consensus, cap setting; add 45-minute refresh if implemented.
 - [ ] Update privacy page for all providers, DWD/Bright Sky supplement, Pirate/OWM keys, AQI separate calls, Places coordinates, request headers.
 - [ ] Resolve support contact and donation placeholder before public listing.

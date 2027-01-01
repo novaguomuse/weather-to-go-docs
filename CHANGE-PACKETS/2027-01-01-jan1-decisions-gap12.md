@@ -1,6 +1,6 @@
 # Change packet: Jan 1, 2027 decisions and Gap 12 docs sync
 
-Status: approved target. Implementation proof owed. Gap 11 pending, not included as resolved.
+Status: approved target. Implementation proof owed. Gap 11 was pending when this packet was created; it was approved Jan 1, 2027 in `2027-01-01-gap11-timezone-dst.md`, with implementation/device proof owed and not live.
 Spec source: `DECISIONS.md`, `SPEC.md`.
 Design owner: Design Agent only for documentation/GitHub Pages.
 Implementation owner: code/tests/proof/photos only; never documentation.
@@ -29,7 +29,7 @@ D-20270101-PROVIDERS, D-20270101-REMOVED, D-20270101-PRECIP, D-20270101-AIR, D-2
 - [ ] Implementation completion report with exact behavior/commit/version/tests/settings/photos
 - [ ] Regenerated unique app-page photo set, visually verified, shown to Christopher before upload approval
 - [ ] Garmin listing copy/photos updated only after Christopher approval
-- [ ] Gap 11 decision packet after research and approval
+- [x] Gap 11 decision packet after research and approval: `2027-01-01-gap11-timezone-dst.md`
 
 ## Implementation completion contract
 

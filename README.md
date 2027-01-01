@@ -6,7 +6,7 @@ Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunne
 
 ## Truth state
 
-Live beta last verified in design records: 1.0.3 personal beta. Candidate 1.0.10 built Jan 1, 2027, upload status not verified in design records. Jan 1, 2027 provider, Gap 9, and Gap 10 decisions are approved target until Implementation proof is reported and Design verifies it. Gap 11 timezone/DST is pending.
+Live beta last verified in design records: 1.0.3 personal beta. Candidate 1.0.10 built Jan 1, 2027, upload status not verified in design records. Jan 1, 2027 provider, Gap 9, Gap 10, and Gap 11 decisions are approved target until Implementation proof is reported and Design verifies it. Gap 11 timezone/DST is approved, with implementation and device proof owed; it is not live yet.
 
 Approved target providers, default first: Open-Meteo default Free and Pro, MET Norway + DWD rain % one no-key provider, NWS US hourly-only, OpenWeatherMap BYOK, Pirate Weather BYOK.
 

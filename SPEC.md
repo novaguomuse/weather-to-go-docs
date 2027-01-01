@@ -38,7 +38,7 @@ Default first: Open-Meteo default Free and Pro, no key. MET Norway + DWD rain % 
 - Never email, links, version, unique/hashed/random identifier in provider requests. MET/NWS User-Agent exactly `Weather To Go fr970`. Other providers no custom User-Agent if Connect IQ allows omission.
 - Gap 9 approved target: canonical condition word/icon/background/alert semantics across providers; unknown/missing N/A; precip percent never overrides condition.
 - Gap 10 approved target: Provider Consensus removed completely.
-- Gap 11 timezone/DST pending research/approval; not claimed resolved.
+- Gap 11 timezone/DST approved target Jan 1, 2027: epoch internally; forecast-location timezone controls Hourly labels, Daily grouping, Today, Tomorrow, dayparts, Places, and sunrise/sunset; DST 23/25-hour days handled, repeated hour preserved, skipped hour not fabricated; watch timezone only verified current-location fallback; cache invalidates on provider/location/timezone identity change; missing calendar/sunrise/sunset N/A. Implementation and device proof owed; not live.
 
 ## Payment and public release
 
