@@ -2,7 +2,7 @@
 
 Public documentation only. No app source code in this repository.
 
-Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunner 970. Simple weather first. Free always uses the clear-day background. Pro adds dynamic background colors by condition and time, Best Today, Tomorrow, Custom, places, provider consensus, what changed, custom hex colors, customization and more alerts.
+Weather To Go is a Garmin Connect IQ widget and glance built first for Forerunner 970. Simple weather first. Free always uses a black background. Pro adds dynamic background colors by condition and time, Best Today, Tomorrow, Custom, places, provider consensus, what changed, custom hex colors, customization and more alerts.
 
 ## Read online
 

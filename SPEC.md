@@ -6,7 +6,7 @@
 - First device: Garmin Forerunner 970.
 - Form: Connect IQ widget and glance.
 - Principle: simple first, dense opt-in only. Customization is Pro. Provider choice, refresh and basic weather are free.
-- Backgrounds: Free always uses the clear-day gradient. Dynamic background colors by condition and time are Pro, including active trial.
+- Backgrounds: Free always uses a black background. Dynamic background colors by condition and time are Pro, including active trial.
 - Custom colors: Pro Segment34 MkIII style hex customization. One Custom colors field with 11 concatenated RRGGBB colors, no # or spaces: background top, background bottom, main text, labels, pill background, pill text, precip %, temperature line, divider/grid, weather icon, footer/page dots. Blank or Default resets to dynamic moods. Invalid or low-contrast roles fall back safely. Precip must stay blue-dominant. Free ignores custom colors.
 - Blue always means precipitation chance percent. Precipitation amount, if shown, is labeled separately and never colored as chance.
 
