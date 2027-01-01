@@ -45,7 +45,7 @@ Default first: Open-Meteo default Free and Pro, no key. MET Norway + DWD rain % 
 
 ## Device feedback, approved target Jan 1, 2027 11:27 PST
 
-Source plan: `DEVICE-FEEDBACK-2027-01-01.md`. Approved target only; implementation, simulator gate, and Forerunner 970 device proof owed; not live.
+Source plan: `DEVICE-FEEDBACK-2027-01-01.md`. Candidate 1.0.11 simulator gate reported; upload in progress, not verified live; Forerunner 970 device proof owed.
 
 - Icon/glance: transparent RGBA on-device launcher/glance glyph; store icon remains separate solid-background asset. System icon is sole glance icon; duplicate in-content glance icon removed, glance text uses full content width. Glance bitmap scope correct if any bitmap remains, icon failure non-fatal, empty/error cache shows labeled loading/open-app/error state, never blank or icon only. Preserve last-good stale cache until replacement succeeds, labeled stale. Providers that cannot background-fetch show explicit open-app refresh state; no silent provider switch.
 - Performance/request gates: navigation, glance render, drag, and render make 0 HTTP requests. Automatic main attempt at most once per configured refresh interval from last attempt, shared foreground/background. Separate endpoints at most hourly. Cosmetic settings changes make 0 HTTP requests. Fetch-affecting settings changes make at most one coalesced chain. ENTER makes one manual chain. Alert wake does not consume or starve a due fetch. Exactly one selected provider requested; MET+DWD sole paired exception; cap 500/provider/day.
