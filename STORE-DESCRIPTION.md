@@ -4,42 +4,40 @@ Truth state, Jan 1, 2027: 1.0.13 uploaded to existing personal beta, Pending, pr
 
 Submitted app-page text status: UNVERIFIED. Live listing text fetch on Jan 1, 2027 returned HTTP 404 for the private beta listing, so the exact submitted Description and What's New could not be read back. The blocks below are the canonical upload-ready text Design owns; the next upload must paste them exactly, then Design verifies the live listing against them. Garmin limit per Christopher, Jan 1, 2027: Description max 4000 characters, What's New max 4000 characters, counting spaces and newlines. `tools/verify_docs.py` extracts both blocks and fails if either exceeds 4000 characters or contains stale provider/feature copy.
 
-Character counts (spaces and newlines included, no trailing newline): Description 1681 / 4000. What's New 629 / 4000.
+Character counts (spaces and newlines included, no trailing newline): Description 1998 / 4000. What's New 629 / 4000.
 
 ## Description (canonical, paste exactly)
 
 <!-- DESCRIPTION:START -->
-Weather To Go for Garmin Forerunner 970. Whether to go out, at a glance.
+Weather To Go is a complete weather app that helps you decide when to go out and the best time to go out.
 
 Free:
 - Glance: temperature, condition, high/low, and precipitation chance in blue
-- Now: condition, feels-like temperature, precipitation chance, high/low, and wind
-- Hourly: temperature, precipitation chance, and wind hour by hour
-- Daily: high/low and precipitation chance for the days ahead
-- 12-hour Trend graph: temperature and precipitation chance
-- Air: air quality, UV, dew point, and humidity
-- 1 alert you configure, for example rain starting soon
+- Now screen: condition, feels-like temperature, precipitation chance, high/low, and wind
+- Hourly screen: temperature, precipitation chance, and wind, hour by hour
+- Daily screen: high/low and precipitation chance for the days ahead
+- 12-hour Trend graph screen: temperature and precipitation chance
+- Air quality screen: UV, dew point, and humidity
+- Alerts screen: 1 alert you configure, for example rain starting soon
 - Black background on every screen
 
-Pro:
-- Today and Tomorrow: should you go out now, when will it turn dry or wet, and the driest time to go out
-- Glance presets, or mix and match your favorite fields on each line
+Pro, everything in Free, plus:
+- Glance: choose a preset, or mix and match your favorite fields on each line
+- Now screen: smart today and tomorrow lines, so you know when it turns dry or wet
+- Today and Tomorrow screens: should you go out now, and the driest time to go out
+- Trend graph screen: 24 hours, or pick your own number of hours
+- Custom screen: the 8 fields you care about most
+- Places screen: weather for saved locations, not just where you are
+- What Changed screen: what is different in the latest forecast since you last checked
+- Alerts screen: 7 alerts with lead times, so you hear about rain before it starts
 - Backgrounds that change with the weather, preset colors including All black and rainbow, or pick your own two colors
-- Custom screen with the 8 fields you care about most
-- Places: weather for saved locations, not just where you are
-- What Changed: what is different in the latest forecast since you last checked
-- 7 alerts with lead times, so you hear about rain before it starts
-- Trend graph for 24 hours, or pick your own number of hours
 
-Weather providers. Choose one; only the provider you choose is requested:
-- No API key needed: Open-Meteo (default), MET Norway + DWD rain %, NWS (US only)
-- Use your own API key: OpenWeatherMap, Pirate Weather
-
-Missing provider data shows N/A, never a made-up zero.
-
-Weather data: MET Norway. Precipitation probability: Deutscher Wetterdienst (DWD), CC BY 4.0, via Bright Sky. Icons: Meteocons by Bas Milius, MIT License.
+Weather providers: choose your favorite, or try them all to see which is most accurate where you live. I recommend OpenWeatherMap; I find it the most accurate for me.
+- No API key needed: Open-Meteo (default), MET Norway (Norwegian Meteorological Institute) + DWD (German Weather Service) rain %, NWS (National Weather Service, US only)
+- Use your own API key: OpenWeatherMap (recommended), Pirate Weather
 
 Help and docs: https://novaguomuse.github.io/weather-to-go-docs/
+Weather data: MET Norway; precipitation probability: DWD, CC BY 4.0, via Bright Sky. Icons: Meteocons by Bas Milius, MIT License.
 <!-- DESCRIPTION:END -->
 
 ## What's New (canonical, paste exactly)

@@ -59,7 +59,7 @@ for label,marker in [('Description','DESCRIPTION'),("What's New",'WHATSNEW')]:
  if len(block)>4000: errors.append(f'STORE-DESCRIPTION.md: {label} {len(block)} chars exceeds 4000')
  for pat in stale:
   if re.search(pat,block,re.I): errors.append(f'STORE-DESCRIPTION.md: canonical {label} stale /{pat}/')
- for term in ['Open-Meteo','MET Norway + DWD','NWS','OpenWeatherMap','Pirate']:
+ for term in ['Open-Meteo','MET Norway (Norwegian Meteorological Institute) + DWD (German Weather Service)','NWS (National Weather Service','OpenWeatherMap','Pirate']:
   if term not in block and label=='Description': errors.append(f'STORE-DESCRIPTION.md: canonical Description missing {term!r}')
 for term in ['4000','UNVERIFIED','1.0.13','d721d53','58/58']:
  if term not in store: errors.append(f'STORE-DESCRIPTION.md: missing required {term!r}')
