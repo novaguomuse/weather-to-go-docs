@@ -7,3 +7,5 @@ Jan 1, 2027 5:54-5:55 PM PST: screen titles above every hero/Free/Pro circle; re
 Jan 1, 2027 5:57 PM PST: obvious FREE badge; Hourly temp/precip/wind even spacing; Free Now Overcast/Feels like centered even spacing. Actual-screen spacing sent Implementation task 3b301a2d.
 
 Jan 1, 2027 5:58 PM PST: PRO badge replaces Pro title text; dynamic-background indicator lines removed; Now Pro indicator reframed today + tomorrow outlook.
+
+Jan 1, 2027 5:59-6:00 PM PST audit: Hourly/Daily legends removed, wind icon + direction/value/unit, even spacing; background labels above circles; customize PRO badge; Pro lines integrated into titles/questions, bottom badges removed. Actual-screen audit sent Implementation task 00b78c79.
