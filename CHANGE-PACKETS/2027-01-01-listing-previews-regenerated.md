@@ -5,3 +5,5 @@ Automatic preview-update rule, circle-grid Free/Pro, gold PRO bubbles, moods pre
 Jan 1, 2027 5:54-5:55 PM PST: screen titles above every hero/Free/Pro circle; restored one-liner questions; gold Pro-change indicators on shared Now/Hourly/Daily/Trend/Air/Alerts plus PRO ONLY Today/Tomorrow/Custom. Provider wording: No API key needed / Use your own API key.
 
 Jan 1, 2027 5:57 PM PST: obvious FREE badge; Hourly temp/precip/wind even spacing; Free Now Overcast/Feels like centered even spacing. Actual-screen spacing sent Implementation task 3b301a2d.
+
+Jan 1, 2027 5:58 PM PST: PRO badge replaces Pro title text; dynamic-background indicator lines removed; Now Pro indicator reframed today + tomorrow outlook.
