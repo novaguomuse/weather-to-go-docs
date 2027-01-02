@@ -4,7 +4,7 @@ import re,sys,hashlib
 R=Path(__file__).resolve().parents[1]
 current=['README.md','DECISIONS.md','SPEC.md','STORE-DESCRIPTION.md','LISTING-ASSETS.md','index.html','how-to-use.html','settings.html','providers.html','alerts.html','privacy.html','support.html','changelog.html']
 # Historical/research packets may mention removed items when labeled; current surfaces may mention removed names only in explicit removed/not-offered context.
-stale=[r'WeatherAPI',r'Visual Crossing',r'government alert',r'Providers agree',r'Provider consensus',r'Open-Meteo Free only',r'locked for Pro',r'MET Norway default',r'Forecast hours',r'Forecast days',r'Daily One Call cap',r'account limit 1000',r'cap[^\n]{0,20}\b200\b',r'Weather-To-Go/',r'Not provided',r'Best Today',r'donation link to be added',r'KiezelPay',r'One Call[^\n]{0,30}168',r'E11']
+stale=[r'WeatherAPI',r'Visual Crossing',r'government alert',r'Providers agree',r'Provider consensus',r'Open-Meteo Free only',r'locked for Pro',r'MET Norway default',r'Forecast hours',r'Forecast days',r'Daily One Call cap',r'account limit 1000',r'cap[^\n]{0,20}\b200\b',r'Weather-To-Go/',r'Not provided',r'Best Today',r'donation link to be added',r'KiezelPay',r'One Call[^\n]{0,30}168',r'\bE11\b']
 allow_context=re.compile(r'removed|skipped|not offered|not a Weather|no government|superseded|historical|do not|never|not claimed|not final|not settled|not public|stale|pending|supersedes|are not|Dash dash|D-20270101',re.I)
 errors=[]
 for name in current:
