@@ -4,7 +4,7 @@ Truth state, Jan 1, 2027: 1.0.13 uploaded to existing personal beta, Pending, pr
 
 Submitted app-page text status: UNVERIFIED. Live listing text fetch on Jan 1, 2027 returned HTTP 404 for the private beta listing, so the exact submitted Description and What's New could not be read back. The blocks below are the canonical upload-ready text Design owns; the next upload must paste them exactly, then Design verifies the live listing against them. Garmin limit per Christopher, Jan 1, 2027: Description max 4000 characters, What's New max 4000 characters, counting spaces and newlines. `tools/verify_docs.py` extracts both blocks and fails if either exceeds 4000 characters or contains stale provider/feature copy.
 
-Character counts (spaces and newlines included, no trailing newline): Description 1805 / 4000. What's New 629 / 4000. What's New next-version draft 1248 / 4000.
+Character counts (spaces and newlines included, no trailing newline): Description 1805 / 4000. What's New 629 / 4000. What's New next-version draft 1069 / 4000.
 
 ## Description (canonical, paste exactly)
 
@@ -64,9 +64,10 @@ Help and docs: https://novaguomuse.github.io/weather-to-go-docs/
 Draft Jan 1, 2027. Donation and KiezelPay links are placeholders, not live. Replace both placeholders, verify the exact KiezelPay steps and price, remove any changelog item not proven in the uploaded build, then move the final text into the canonical block above and recount before upload.
 
 <!-- WHATSNEW-DRAFT:START -->
+Thank you for using Weather To Go. Tips appreciated, never expected: [DONATION LINK]
+Keep Pro after trial: pay once at [KIEZELPAY LINK], enter code in settings.
+
 Version 1.0.0
-- Thank you for using Weather To Go. If it helps you decide whether to go out, tips and donations are appreciated, never expected: [DONATION LINK]
-- Get Pro: try Pro free in the app. To keep Pro, open the Unlock Pro screen, pay once at [KIEZELPAY LINK], then enter your unlock code in the app settings. Thank you for supporting development.
 - New Now screen with smart today and tomorrow lines in Pro, and a clearer condition and feels-like layout in Free.
 - Today and Tomorrow screens show the driest time to go out, with clearer colors and precipitation chance.
 - New weather icons, including a moon for clear nights.
