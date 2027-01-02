@@ -1,10 +1,10 @@
 # Listing assets manifest
 
-## 1.0.14 candidate photo order, regenerated Jan 1, 2027 5:49 PM PST
+## 1.0.14 candidate photo order, regenerated Jan 1, 2027 5:54 PM PST
 
 Automatic preview rule (Christopher Jan 1, 2027 5:46 PM PST): Design updates app-page preview designs automatically whenever an approved design change lands, without waiting to be asked, then shows Christopher the complete unique set before any upload approval.
 
-Order: Hero, Cover, Preview 01 Free, Preview 02 Pro, Preview 03 Weather backgrounds, Preview 04 Customize background color. Approved two background photos are last. Dynamic-moods preview removed as redundant with Preview 03. Hero: condensed FREE bullets (Now/hourly/daily/trend/air, rain/dry alerts, Open-Meteo default no key) and gold PRO bullets (best time today+tomorrow, smart rain/dry lines, custom colors/backgrounds, 7 alerts + custom fields); top circle row FREE Now/Hourly/Daily, below gold PRO Now/Today/Tomorrow. Free/Pro previews are efficient circle grids only, no watch model, clear titles; Pro has a large gold PRO bubble plus gold PRO ONLY bubbles on Today/Tomorrow/Custom. Last two page backgrounds warmer orange gradient `#351100` to `#8A3400`, white titles, subtitle `#FFE0BD`.
+Order: Hero, Cover, Preview 01 Free, Preview 02 Pro, Preview 03 Weather backgrounds, Preview 04 Customize background color. Approved two background photos are last. Dynamic-moods preview removed as redundant with Preview 03. Hero: condensed FREE bullets (Now/hourly/daily/trend/air, rain/dry alerts, Open-Meteo ready now) and gold PRO bullets (best time today+tomorrow, smart rain/dry lines, custom colors/backgrounds, 7 alerts + custom fields); top circle row FREE Now/Hourly/Daily, below gold PRO Now/Today/Tomorrow. Free/Pro previews are efficient circle grids only, no watch model, clear titles; Pro has a large gold PRO bubble plus gold PRO ONLY bubbles on Today/Tomorrow/Custom. Hero providers in layman terms: Ready now Open-Meteo, MET + DWD, NWS; Bring your own key OpenWeatherMap, Pirate. No Forerunner 970 line. Hourly/Daily photos omit Drag sideways line and enlarge table data. Preview 01 omits Unlock Pro screen, remaining six enlarged. Last two page backgrounds warmer orange gradient `#351100` to `#8A3400`, white titles, subtitle `#FFE0BD`.
 
 Latest approved design in photos: Smart A no-card Now, swapped Today/Tomorrow (gold DRIEST/daypart, white hero/row times/temp), optimized precip blue dark `#000D4C` / light `#B4E5FD`, old backgrounds, light Snow amber/navy. Now/Today/Tomorrow use approved optimized mockup screens because simulator captures still show the superseded white card; other pages use simulator crops. Regenerate from final simulator screens and get Christopher approval before upload; no 1.0.14 upload approval yet.
 
@@ -12,10 +12,10 @@ Generator: `~/workspace/your_files/owm-weather-970-design/store-previews-presets
 
 | Order | Asset | Path | SHA-256 |
 |---|---|---|---|
-| Hero | 1440x720 | `~/workspace/your_files/owm-weather-970/listing-v114/hero-1440x720-v114.jpg` | `8d6aaf2fc9f69604aad6ef3678c6336a2c7214603d82be486135ffdf73b544ae` |
+| Hero | 1440x720 | `~/workspace/your_files/owm-weather-970/listing-v114/hero-1440x720-v114.jpg` | `95ba320819ac84576b8bce3db7182a8c06cf586d4699f28ed5bf3825cf9910e5` |
 | Cover | 500x500 icon only | `~/workspace/your_files/owm-weather-970/listing-v114/cover-500x500-v114.png` | `960e556e42aabb17c162689ff2e9fbc42d46fa59b5d3b855f698ca66cb8c37c8` |
-| Preview 01 | Free: core weather pages | `~/workspace/your_files/owm-weather-970/listing-v114/preview-01-free-black-720-v114.jpg` | `06ad03847cc9b2b03458da0fee9e9915502f002a4e471b74fc1ea8047ec01d01` |
-| Preview 02 | Pro: best time to go out | `~/workspace/your_files/owm-weather-970/listing-v114/preview-02-pro-clear-720-v114.jpg` | `ce4bd49cf07b4eaad5a7843711da20e0ad3e3ec6c3a1c826f563da3c6abd9d9e` |
+| Preview 01 | Free: core weather pages | `~/workspace/your_files/owm-weather-970/listing-v114/preview-01-free-black-720-v114.jpg` | `b9c8cf72cda62ce2a9c852053d5d3d54040572b1426896a441a4f6073860f3b4` |
+| Preview 02 | Pro: best time to go out | `~/workspace/your_files/owm-weather-970/listing-v114/preview-02-pro-clear-720-v114.jpg` | `f39cfa230d0ba76098712fe51d2507229da6d25aa5a850acd065036a2b24d897` |
 | Preview 03 | Background changes with the weather | `~/workspace/your_files/owm-weather-970/listing-v114/preview-03-weather-backgrounds-720-v114.jpg` | `31ff20484486ed9608609f14b3e5d80a65fb4b2c8222dc7fd323a441b3c78da2` |
 | Preview 04 | Customize your background color | `~/workspace/your_files/owm-weather-970/listing-v114/preview-04-customize-background-720-v114.jpg` | `2973fd3f0ef55acdf39f51b7018630adc3742416182c933e510878fafdf8eb66` |
 
