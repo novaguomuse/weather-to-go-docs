@@ -11,3 +11,5 @@ Tomorrow denotation options: Tmrw: Rain 8am-2pm recommended; Tomorrow: too long;
 Cover show Free/Pro glance bands.
 
 Cover Jan 1 2027 6:14-6:15 PM PST: glance shown on cover photo, no separate fifth preview photo. Cover wording: FREE glance fixed, can't change; PRO glance customizable, smart today or tomorrow summary, pick what glance shows in settings. Asset cover-500x500-v114.png sha256 044c2ec8373dda1798c4cca657933384f610550a93d4405a92166ad6d5730666. Proposal, implementation/device proof owed, no upload approval.
+
+Cover update Jan 1 2027 6:16 PM PST: three Pro examples fit readable at 500x500: Smart today Rain in 6h · 9pm; Smart tomorrow Sat: Rain 8am-2pm (weekday denotes tomorrow, saves real estate vs Tomorrow:); Custom fields SW 9 mph · UV 3 (Wind and UV Index verified glance field options). Cover sha256 5fde953e7c7a984edc165ea8e16579863eb3c93488590db3ded33b8f824bb13b. Proposal, implementation/device proof owed, no upload approval.
