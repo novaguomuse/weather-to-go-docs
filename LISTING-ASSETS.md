@@ -1,5 +1,21 @@
 # Listing assets manifest
 
+## 1.0.14 candidate photo order, approved last two Jan 1, 2027 5:43 PM PST
+
+Christopher approved the two background photos as the next last two app-page preview photos. Order: Hero, Cover, Preview 01 Free, Preview 02 Pro, Preview 03 Moods, Preview 04 Weather backgrounds, Preview 05 Customize background color. No upload approval for 1.0.14 yet; complete corrected set still requires Christopher review.
+
+Stale-copy audit Jan 1, 2027: provider copy in hero is current (Open-Meteo default, MET + DWD, NWS; OpenWeatherMap/Pirate your key). Hero, Preview 02, and Preview 03 still show the superseded white-card Now smart lines and old Today/Tomorrow layout, not approved Smart A no-card/swapped design. Preview 03 dynamic moods overlaps Preview 04 weather backgrounds. Regenerate hero/previews from final simulator screens before upload approval; do not claim this set is final.
+
+| Order | Asset | Path | SHA-256 |
+|---|---|---|---|
+| Hero | 1440x720 | `~/workspace/your_files/owm-weather-970/listing-v114/hero-1440x720-v114.jpg` | `923291b1b8aa7a2ea0d82cce10a82ed2a4b37c20b5a3686a153adbf381b930c7` |
+| Cover | 500x500 icon only | `~/workspace/your_files/owm-weather-970/listing-v114/cover-500x500-v114.png` | `960e556e42aabb17c162689ff2e9fbc42d46fa59b5d3b855f698ca66cb8c37c8` |
+| Preview 01 | Free black | `~/workspace/your_files/owm-weather-970/listing-v114/preview-01-free-black-720-v114.jpg` | `450d60fa524665b405ee71e9e5dfb8b7c2948d6ed3d0c94bc9b191d1f8869950` |
+| Preview 02 | Pro clear | `~/workspace/your_files/owm-weather-970/listing-v114/preview-02-pro-clear-720-v114.jpg` | `8e1b7a3dbdc83e74f3d616e564081f540833b43d1548d83d97a7fc5050030a86` |
+| Preview 03 | Pro moods | `~/workspace/your_files/owm-weather-970/listing-v114/preview-03-pro-moods-720-v114.jpg` | `3cdcb9d2aa29014a692a85fadc95f7096bfaefe8ff04c6aeeada67772ac45ac2` |
+| Preview 04 | Background changes with the weather / Or choose one favorite and keep it | `~/workspace/your_files/owm-weather-970/listing-v114/preview-04-weather-backgrounds-720-v114.jpg` | `067b7c25e12a72797ed936e0f8193e38776fabd83e20e65554262de5ab512922` |
+| Preview 05 | Customize your background color / Pro: pick a color that fits your style | `~/workspace/your_files/owm-weather-970/listing-v114/preview-05-customize-background-720-v114.jpg` | `51bab02ab021b49066b5eb8b5d7efeb75f05e227eb2eb41cdfc0c71268fab934` |
+
 ## 1.0.13 current
 
 1.0.13 uploaded to existing personal beta Jan 1, 2027, Pending, propagation pending; Additional Information still shows 1.0.12 at last check. Commit d721d53, tests 58/58 reported. Forerunner 970 device proof owed.
