@@ -95,7 +95,7 @@ Precompute/minimize-latency principle approved Jan 1, 2027 1:31 PM PST: immutabl
 
 ## 1.0.13 and listing copy sync, Jan 1, 2027
 
-1.0.13 uploaded to existing personal beta, Pending, propagation pending; Additional Information still shows 1.0.12 at last check. Commit d721d53, tests 58/58 reported; Forerunner 970 device proof owed. Canonical Description (1998/4000 characters) and What's New (629/4000 characters), spaces and newlines included, are in `STORE-DESCRIPTION.md` and enforced by `tools/verify_docs.py` (D-20270101-LISTING-COPY-SYNC). Submitted app-page text UNVERIFIED until read back from the live listing.
+1.0.13 uploaded to existing personal beta, Pending, propagation pending; Additional Information still shows 1.0.12 at last check. Commit d721d53, tests 58/58 reported; Forerunner 970 device proof owed. Canonical Description (1823/4000 characters) and What's New (629/4000 characters), spaces and newlines included, are in `STORE-DESCRIPTION.md` and enforced by `tools/verify_docs.py` (D-20270101-LISTING-COPY-SYNC). Submitted app-page text UNVERIFIED until read back from the live listing.
 
 ## 1.0.13 feedback: approved bug fixes, redesign pending review Jan 1, 2027
 

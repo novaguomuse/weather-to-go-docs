@@ -4,12 +4,12 @@ Truth state, Jan 1, 2027: 1.0.13 uploaded to existing personal beta, Pending, pr
 
 Submitted app-page text status: UNVERIFIED. Live listing text fetch on Jan 1, 2027 returned HTTP 404 for the private beta listing, so the exact submitted Description and What's New could not be read back. The blocks below are the canonical upload-ready text Design owns; the next upload must paste them exactly, then Design verifies the live listing against them. Garmin limit per Christopher, Jan 1, 2027: Description max 4000 characters, What's New max 4000 characters, counting spaces and newlines. `tools/verify_docs.py` extracts both blocks and fails if either exceeds 4000 characters or contains stale provider/feature copy.
 
-Character counts (spaces and newlines included, no trailing newline): Description 1998 / 4000. What's New 629 / 4000.
+Character counts (spaces and newlines included, no trailing newline): Description 1823 / 4000. What's New 629 / 4000.
 
 ## Description (canonical, paste exactly)
 
 <!-- DESCRIPTION:START -->
-Weather To Go is a complete weather app that helps you decide when to go out and the best time to go out.
+Weather to go, or not to go? Weather To Go is a complete weather app that helps you decide when to go out and the best time to go out.
 
 Free:
 - Glance: temperature, condition, high/low, and precipitation chance in blue
@@ -27,17 +27,21 @@ Pro, everything in Free, plus:
 - Today and Tomorrow screens: should you go out now, and the driest time to go out
 - Trend graph screen: 24 hours, or pick your own number of hours
 - Custom screen: the 8 fields you care about most
-- Places screen: weather for saved locations, not just where you are
-- What Changed screen: what is different in the latest forecast since you last checked
 - Alerts screen: 7 alerts with lead times, so you hear about rain before it starts
-- Backgrounds that change with the weather, preset colors including All black and rainbow, or pick your own two colors
+- Backgrounds that change with the weather, preset colors, or pick your own two colors
 
 Weather providers: choose your favorite, or try them all to see which is most accurate where you live. I recommend OpenWeatherMap; I find it the most accurate for me.
-- No API key needed: Open-Meteo (default), MET Norway (Norwegian Meteorological Institute) + DWD (German Weather Service) rain %, NWS (National Weather Service, US only)
-- Use your own API key: OpenWeatherMap (recommended), Pirate Weather
+
+No API key needed:
+- Open-Meteo (default)
+- MET Norway (Norwegian Meteorological Institute) + DWD (German Weather Service) rain %
+- NWS (National Weather Service, US only)
+
+Use your own API key:
+- OpenWeatherMap (recommended), get a free key: https://openweathermap.org/home/sign_up
+- Pirate Weather, get a free key: https://pirate-weather.apiable.io/
 
 Help and docs: https://novaguomuse.github.io/weather-to-go-docs/
-Weather data: MET Norway; precipitation probability: DWD, CC BY 4.0, via Bright Sky. Icons: Meteocons by Bas Milius, MIT License.
 <!-- DESCRIPTION:END -->
 
 ## What's New (canonical, paste exactly)
@@ -57,6 +61,7 @@ Weather data: MET Norway; precipitation probability: DWD, CC BY 4.0, via Bright 
 
 ## Internal notes, not store copy
 
+- Jan 1, 2027 6:48 PM PST Christopher directed no attribution lines after Help and docs in store Description. Required MET Norway/DWD CC BY 4.0 and Meteocons MIT attribution remains in public docs/credits only. Risk: store listing alone may not satisfy attribution expectations; verify before public release and restore a footer if required.
 - Removed or skipped providers and features must never reappear in the blocks above; the verifier rejects stale terms inside the canonical blocks.
 - Payment, donation, support contact, and public-release copy are not final and are deliberately absent from the canonical Description.
 - Do not add performance, provider, or feature claims to the blocks above until implemented, simulator gate passed, complete unique photos shown, Christopher approves upload, and device proof is complete.
