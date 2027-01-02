@@ -65,3 +65,19 @@ Swapped design approved direction. Light Snow #A8CDE6 to #E2F2FC: amber #8D5A00 
 
 ## Final approved Jan 1, 2027 5:24 PM PST
 Swapped version approved, keep old backgrounds, light Snow better/kept. Deepened backgrounds and steel-blue Snow rejected. Approved target not live, device proof owed.
+
+## Latest final sheets Jan 1 2027
+Now first, 3 columns Now/Today/Tomorrow, swapped design, old backgrounds, light Snow: `latest-sheet-1-free-clear-broken.png`, `latest-sheet-2-overcast-rain-thunder.png`, `latest-sheet-3-snow-night-sunset.png` in v113-consistency. Generator `make_latest_now_today_tomorrow.py`. Visually verified all 9 moods, no overlap/outside circle asserted by generator. Free Today/Tomorrow shown for All-black preset only; Free tier Now only.
+
+## Precip blue revert audit Jan 1 2027
+Christopher: clear hard read blue font old clear sky blue background; focus Clear adaptive deep/navy precip.
+History: code `Wx.precipForScene` (HEAD c8fa99a and earlier) adaptive: Free `#4FC3F7`, Clear/Snow/Sunset `#002B80`, Broken/Overcast/Fog/Haze `#001F66`, Rain/Thunder/Night `#7FD4FF`. First consistency mockup adaptive navy `#0B3A5C` light bottoms / light `#7FD4FF` dark. Spec summary deep `#0033CC` clear/snow, light rain/dark, `#4FC3F7` Free. Harmonized-yellow step flattened precip to light `#7FD4FF` all moods (deepened backgrounds made it passable), then old backgrounds restored but light precip kept: latest `#7FD4FF` all except Snow `#0033CC`. Uncommitted code split: general `precip()` still old adaptive `precipForScene`; new `dayPrecipForScene` light all except Snow, used Today/Tomorrow rows only (Views.mc dayPrecip). Now precip in latest mockups light, code Now still adaptive: mockup/code mismatch.
+Clear contrast at Now precip y374 bg `#35BDF8`: latest `#7FD4FF` 1.30, navy `#0B3A5C` 5.52, deep `#0033CC` 4.17, code `#002B80` 5.90. Day row3 y338: latest 1.40, code 5.51. Latest also weak Broken Now 1.65, Overcast 1.75, Sunset 1.73 vs old 5.59/5.26/4.45. Rain/Thunder/Night unchanged light, Free old `#4FC3F7` 10.48 vs latest 12.76 both readable, Snow latest deep 7.36 vs old code 10.42.
+Sheets `precip-clear-focus.png` (Clear Now/Today/Tomorrow: latest vs navy vs deep vs code), `precip-revert-sheet-1/2/3-*.png` (all 9 moods latest vs old adaptive code, Now/Today/Tomorrow), generator `make_precip_blue_revert.py`, visually verified, boxes inside circle/no overlap asserted by Scr.
+Recommendation: revert precip to old adaptive code rule everywhere Now/Today/Tomorrow (delete dayPrecip split, use precipForScene), keep swapped gold/white and old backgrounds/light Snow. Choice pending Christopher.
+
+## Precip blue optimized per background (Jan 1, 2027)
+Blue-dominant search hue 200-230, saturation 85-100%, lightness 15-85%, maximize minimum contrast at precip y222/280/338/374. Result two shades: light backgrounds Clear/Broken/Overcast/Snow/Sunset `#000D4C`; dark Free/Rain/Thunderstorm/Clear night/Purple custom `#B4E5FD`. Purple custom exact preview seed background `#1A0533` to `#4A148C` (seed customColors), optimized precip replaces seed `#66CCFF` for readability. Sheets precip-optimized-sheet-1..4 in v113-consistency, generator make_precip_optimized.py. Approved Jan 1 2027 5:33 PM PST top Snow version.
+
+## Snow white-text variant check
+Christopher: Snow precip dark blue like other screens, else white. Literal variant precip #000D4C, all other text incl labels white #FFFFFF, recolored icons/navy dots retained. White contrast 1.22-1.62 unreadable light Snow; current amber 3.61-4.80, navy 7.31-9.74, precip 11.16-14.87. Sheet v113-consistency/snow-white-text-compare.png. Rejected, use top version amber/navy precip #000D4C.
