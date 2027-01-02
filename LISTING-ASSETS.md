@@ -12,7 +12,7 @@ Generator: `~/workspace/your_files/owm-weather-970-design/store-previews-presets
 
 | Order | Asset | Path | SHA-256 |
 |---|---|---|---|
-| Hero | 1440x720 | `~/workspace/your_files/owm-weather-970/listing-v114/hero-1440x720-v114.jpg` | `96660f605cea8cfdc8381482a3e78eeacaaeec2104cf24a9914e43b06d8b876a` |
+| Hero | 1440x720 | `~/workspace/your_files/owm-weather-970/listing-v114/hero-1440x720-v114.jpg` | `5f2428219b3e9a18716fdd28b8ec6a04da31bcc611cc6e7d7b62b2734450b644` |
 | Cover | 500x500 Free fixed / Pro customizable glance, no fifth photo | `~/workspace/your_files/owm-weather-970/listing-v114/cover-500x500-v114.png` | `e62e7cbcad471e08ac2e5c3ae263f0b132a65e8d2b01b4e38b3c29e7d247deed` |
 | Preview 01 | Free: core weather pages | `~/workspace/your_files/owm-weather-970/listing-v114/preview-01-free-black-720-v114.jpg` | `7d00e9ab260c6e811064073d5861294cd45b32840eaf1a4e9632312ee1a9f278` |
 | Preview 02 | Best time to go out with PRO badge | `~/workspace/your_files/owm-weather-970/listing-v114/preview-02-pro-clear-720-v114.jpg` | `faae82c61d6f047612e3559fa76b8a65a64b345192a48a114ffd595cb093b33d` |
